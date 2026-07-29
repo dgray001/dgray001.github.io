@@ -4,11 +4,26 @@ sjf-header {
   display: block;
 
   > #banner {
+    align-items: center;
     background-color: var(--page-background-color);
+    display: flex;
+    gap: 1em;
+    justify-content: center;
     padding: 1.5em 1em 1em;
     text-align: center;
 
-    > #name {
+    > #logo-link {
+      flex: 0 0 auto;
+
+      > #logo {
+        // the drafts set the logo a little under three times the height of the name text
+        display: block;
+        height: calc(2.7 * var(--size-title));
+        width: auto;
+      }
+    }
+
+    > #banner-text > #name {
       color: var(--name-color);
       display: block;
       font-size: var(--size-title);
@@ -16,7 +31,7 @@ sjf-header {
       text-decoration: none;
     }
 
-    > #mission {
+    > #banner-text > #mission {
       color: var(--mission-color);
       font-size: var(--size-large);
       margin-top: 0.3em;

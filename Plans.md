@@ -1,4 +1,4 @@
-v1.2h: Initial admin dashboard
+v1.2i: Fix styles
 
 SJF
 

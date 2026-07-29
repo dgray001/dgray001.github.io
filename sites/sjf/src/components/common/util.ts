@@ -44,5 +44,22 @@ export function titleText(): string {
 
 /** Returns mission statement text shown in the banner */
 export function missionText(): string {
-  return 'Assisting the faithful in vindicating their rights under Catholic Canon Law';
+  return 'Assisting the Faithful in the vindication of their rights under Canon Law.';
+}
+
+/**
+ * Navigation label for a page, as a main line and an optional second line. Three pages carry a
+ * second line in the nav bar but keep their full name as the page title (see pageToName).
+ */
+export function navLabel(page: string): [string, string] {
+  switch (page) {
+    case 'christifidelis':
+      return ['Christifidelis', 'Newsletter'];
+    case 'articles_opinions':
+      return ['Articles, Opinions', 'and References'];
+    case 'parishes':
+      return ['Parishes', 'and Churches'];
+    default:
+      return [pageToName(page), ''];
+  }
 }

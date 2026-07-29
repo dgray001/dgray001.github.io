@@ -8,7 +8,7 @@ import { page_sections } from '../../../config/page_sections';
 import html from './secondary_page.html';
 
 import './secondary_page.scss';
-import '../header/header';
+import '../../common/header/header';
 import '../../common/footer/footer';
 import '../../common/form/forms/login_form/login_form';
 import '../../common/form/forms/reset_password_form/reset_password_form';
