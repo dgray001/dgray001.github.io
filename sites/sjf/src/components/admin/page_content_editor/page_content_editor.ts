@@ -9,7 +9,7 @@ import html from './page_content_editor.html';
 import './page_content_editor.scss';
 import '../preview_dialog/preview_dialog';
 
-/** Keyed by section id (see PageSection.id), not by page */
+/** Keyed by section id (see EditablePageSection.id), not by page */
 type PageContentData = Record<string, string>;
 
 export class SjfPageContentEditor extends DwgElement {
@@ -39,7 +39,8 @@ export class SjfPageContentEditor extends DwgElement {
     for (const section of page_sections) {
       const option = document.createElement('option');
       option.value = section.id;
-      option.innerText = `${pageToName(section.page)}: ${section.label}`;
+      const page_name = pageToName(section.page);
+      option.innerText = section.label ? `${page_name} — ${section.label}` : page_name;
       this.page_select.appendChild(option);
     }
     this.setCurrentSection(page_sections[0].id);
