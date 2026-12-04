@@ -13,11 +13,8 @@ function recaptchaScoreThreshold(): float {
 }
 
 function ensureRecaptchaSessionStarted(): void {
-  if (session_status() === PHP_SESSION_ACTIVE) {
-    return;
-  }
-  session_name("session");
-  session_start();
+  require_once(__DIR__ . '/login_util.php');
+  startSession();
 }
 
 /**

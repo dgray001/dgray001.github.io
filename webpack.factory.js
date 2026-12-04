@@ -3,7 +3,7 @@ const webpack = require('webpack');
 
 const repoRoot = __dirname;
 
-function makeConfig({ siteDir, mode, basePath = '' }) {
+function makeConfig({ siteDir, mode, basePath = '', devPort = 8080, phpPort = 3000 }) {
   const isProd = mode === 'production';
   return {
     mode,
@@ -32,6 +32,7 @@ function makeConfig({ siteDir, mode, basePath = '' }) {
         DEV: JSON.stringify(!isProd),
         STAGING: JSON.stringify(process.env.STAGING === 'true'),
         BASE_PATH: JSON.stringify(basePath),
+        COOKIE_PREFIX: JSON.stringify(`${path.basename(siteDir)}_`),
       }),
     ],
     output: {
@@ -43,8 +44,8 @@ function makeConfig({ siteDir, mode, basePath = '' }) {
       devServer: {
         compress: true,
         liveReload: true,
-        port: 8080,
-        proxy: [{ context: ['/server'], target: 'http://localhost:3000' }],
+        port: devPort,
+        proxy: [{ context: ['/server'], target: `http://localhost:${phpPort}` }],
         server: 'http',
         static: { directory: path.resolve(siteDir, 'docs'), watch: { ignored: '**/data' } },
       },

@@ -10,11 +10,14 @@ function inactivityTime(): int {
 }
 
 
+const COOKIE_PREFIX = "cuf_";
+
+
 function startSession(): void {
   if (session_status() === PHP_SESSION_ACTIVE) {
     return;
   }
-  session_name("session");
+  session_name(COOKIE_PREFIX . "session");
   session_start();
 }
 
@@ -28,8 +31,8 @@ function refreshCookies(): void {
   $http_only = false; // setting to true will break frontend cookie lookup
 
   setcookie(session_name(), session_id(), $expire, $path, $domain, $secure, $http_only);
-  setcookie("email", $_SESSION["user_email"], $expire, $path, $domain, $secure, $http_only);
-  setcookie("role", $_SESSION["user_role"], $expire, $path, $domain, $secure, $http_only);
+  setcookie(COOKIE_PREFIX . "email", $_SESSION["user_email"], $expire, $path, $domain, $secure, $http_only);
+  setcookie(COOKIE_PREFIX . "role", $_SESSION["user_role"], $expire, $path, $domain, $secure, $http_only);
 
   $_SESSION["session_expire"] = $expire;
 }
@@ -67,8 +70,8 @@ function endSession(): void {
 
   $params = session_get_cookie_params();
   setcookie(session_name(), "", time(), $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
-  setcookie("email", "", time(), $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
-  setcookie("role", "", time(), $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
+  setcookie(COOKIE_PREFIX . "email", "", time(), $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
+  setcookie(COOKIE_PREFIX . "role", "", time(), $params["path"], $params["domain"], $params["secure"], $params["httponly"]);
 
   $_SESSION = array();
   session_destroy();

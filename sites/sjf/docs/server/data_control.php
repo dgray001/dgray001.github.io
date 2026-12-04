@@ -2,7 +2,8 @@
 
 require_once(__DIR__ . '/includes/prevent_get.php');
 
-session_start();
+require_once(__DIR__ . '/includes/login_util.php');
+startSession();
 
 require_once(__DIR__ . '/includes/config_path.php');
 require_once($config_path . '/permissions.php');
