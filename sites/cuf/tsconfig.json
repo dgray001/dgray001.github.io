@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "preserveConstEnums": true,
+    "removeComments": true,
+    "sourceMap": true,
+    "types": ["node", "grecaptcha"],
+    "paths": {
+      "@core/*": ["../../core/src/*"],
+      "@site/*": ["./src/*"],
+    },
+  },
+  "include": [
+    "src",
+    "../../core/src/globals.d.ts",
+    "../../core/src/html.d.ts",
+    "../../core/src/png.d.ts",
+    "../../core/src/scss.d.ts",
+  ],
+}

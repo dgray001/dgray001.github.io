@@ -1,0 +1,15 @@
+reference_files/**
+___dist/**
+*.zip
+.vscode/*
+*.pptx
+*.xlsx
+article_navigation_demo.png
+node_modules/**
+.releases/**
+server/config/**
+tsout/**
+config/**
+!config/permissions.json
+MeetingNotes*
+releases/**

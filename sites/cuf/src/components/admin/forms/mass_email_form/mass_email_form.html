@@ -1,0 +1,34 @@
+<dwg-checkbox id="checkbox-all-users" label="Send to all users"></dwg-checkbox>
+
+<dwg-checkbox
+  id="checkbox-activated-users"
+  label="Send only to activated users"
+  class="hide"
+></dwg-checkbox>
+
+<dwg-input-text
+  id="email-subject"
+  flex-option="3"
+  label="Email Subject"
+  validators='["required"]'
+></dwg-input-text>
+
+<dwg-text-area
+  id="email-body"
+  flex-option="3"
+  min-rows="3"
+  label="Email Body"
+  validators='["required"]'
+></dwg-text-area>
+
+<button id="send-email-button" type="button" tabindex="1" class="form-submit-button">
+  Send Test Email
+</button>
+
+<dwg-checkbox id="checkbox-confirm-email" label="Verified test email looks correct"></dwg-checkbox>
+<dwg-checkbox id="checkbox-cancel-email" label="Cancel this email"></dwg-checkbox>
+<button id="send-emails-button" type="button" tabindex="1" class="form-submit-button">
+  Send Emails
+</button>
+
+<div id="status-message-send" class="form-status-message"></div>

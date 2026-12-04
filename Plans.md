@@ -1,4 +1,9 @@
-v1.1.4: Release
+v1.2i: Fix styles
+
+SJF
+
+
+CUF
  - Faith facts in admin dashboard
 
 Questions:

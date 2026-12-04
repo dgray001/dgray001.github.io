@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["grecaptcha"],
+    "paths": {
+      "@core/*": ["./src/*"],
+      "@site/*": ["../sites/cuf/src/*"]
+    }
+  },
+  "include": ["src"]
+}

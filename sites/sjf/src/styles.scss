@@ -1,0 +1,27 @@
+@use '@core/styles/base';
+
+:root {
+  // Palette drawn from the foundation logo: white lilies, green stems, and the
+  // warm wood of St. Joseph's carpenter square.
+  --name-color: rgb(90, 60, 32); // walnut brown
+  --mission-color: rgb(31, 71, 47); // deep green
+  --accent-color: rgb(168, 132, 74); // muted gold
+  --nav-bar-color: rgb(26, 56, 39);
+  --nav-text-color: rgb(247, 245, 240);
+  --nav-hover-color: rgba(255, 255, 255, 0.15);
+  --nav-current-color: rgba(168, 132, 74, 0.45);
+  --separator-color: rgb(168, 132, 74);
+  --footer-color: rgb(245, 243, 237); // parchment
+  --card-box-shadow-color: rgba(26, 56, 39, 0.35);
+  --link-text-color: rgb(31, 71, 47);
+  --link-text-color-visited: rgb(31, 71, 47);
+  --link-text-color-hover: rgb(45, 90, 60);
+  --link-text-color-active: rgb(70, 130, 90);
+
+  --max-width: 1400px;
+}
+
+// The drafts set the whole site in Verdana; core's base.scss default is overridden here
+body {
+  font-family: Verdana, Geneva, sans-serif;
+}

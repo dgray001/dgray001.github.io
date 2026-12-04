@@ -1,0 +1,30 @@
+<div id="form-wrapper">
+  <dwg-form-section-name id="section-name"></dwg-form-section-name>
+
+  <dwg-form-section-address id="section-address"></dwg-form-section-address>
+
+  <dwg-form-section-contact id="section-contact"></dwg-form-section-contact>
+
+  <dwg-text-area
+    id="message"
+    label="Message"
+    validators='["required"]'
+    min-rows="3"
+  ></dwg-text-area>
+
+  <cuf-form-section-membership id="section-membership"></cuf-form-section-membership>
+
+  <div id="laywitness-notice">
+    By submitting this completed form, you agree to be placed on our mailing list and receive our
+    bi-monthly newsletter,
+    <a id="lay-witness-link">Lay Witness</a>, and periodic mailings
+  </div>
+
+  <button id="contact-form-button" class="form-submit-button" type="button" tabindex="1">
+    Contact Us
+  </button>
+</div>
+
+<div id="contact-form-status-message" class="form-status-message"></div>
+
+<div id="contact-form-receipt-message" class="form-status-message"></div>
