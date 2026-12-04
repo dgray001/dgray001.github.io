@@ -44,6 +44,20 @@ sjf-navigation-pane {
         vertical-align: middle;
         line-height: normal;
       }
+
+      // three pages carry a second line in the nav bar (see navLabel)
+      &:has(> .sublabel) {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        line-height: normal;
+      }
+
+      .sublabel {
+        display: block;
+        font-size: 0.85em;
+        line-height: normal;
+      }
     }
 
     > #hamburger {

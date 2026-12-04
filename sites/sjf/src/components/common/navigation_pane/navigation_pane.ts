@@ -1,7 +1,7 @@
 import { getPage, internalHref } from '@core/scripts/url';
 import { trim } from '@core/scripts/util';
 import { DwgElement } from '@core/components/dwg_element';
-import { pageToName } from '../util';
+import { navLabel } from '../util';
 
 import html from './navigation_pane.html';
 
@@ -75,7 +75,7 @@ export class SjfNavigationPane extends DwgElement {
 
   private createButton(link: string, curr_path: string): HTMLElement {
     const append_parent = this.use_hamburger ? this.hamburger_button_wrapper : this.button_wrapper;
-    const label = pageToName(link);
+    const [label, sublabel] = navLabel(link);
     const link_el = link !== curr_path;
     const button = link_el ? document.createElement('a') : document.createElement('div');
     if (link_el) {
@@ -90,6 +90,12 @@ export class SjfNavigationPane extends DwgElement {
     label_wrapper.textContent = label;
     label_wrapper.classList.add('label');
     button.appendChild(label_wrapper);
+    if (sublabel) {
+      const sublabel_wrapper = document.createElement('span');
+      sublabel_wrapper.textContent = sublabel;
+      sublabel_wrapper.classList.add('sublabel');
+      button.appendChild(sublabel_wrapper);
+    }
     append_parent.appendChild(button);
     if (link === curr_path) {
       button.classList.add('current-el');

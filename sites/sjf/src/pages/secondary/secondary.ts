@@ -1,4 +1,5 @@
 // styles
+import '../../styles.scss';
 import './secondary.scss';
 
 // html
