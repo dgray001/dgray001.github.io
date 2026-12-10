@@ -18,6 +18,7 @@ import {
   JobsAvailableData,
 } from '../forms/jobs_available_form/jobs_available_form';
 import { renameFile } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import {
   addChaptersData,
   addLinksData,
@@ -377,7 +378,7 @@ export class CufDashboardSection extends DwgElement {
 
   private messageStatus(message: string): void {
     if (message) {
-      this.status_message.innerHTML = message;
+      setSafeHtml(this.status_message, message);
       this.status_message.classList.remove('hide');
     } else {
       this.status_message.classList.add('hide');

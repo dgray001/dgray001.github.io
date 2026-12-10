@@ -4,6 +4,7 @@ import { apiPost } from '@core/scripts/api';
 import { getCookie } from '@core/scripts/cookies';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { hasPermission } from '@core/scripts/session';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import { CufMassEmailForm } from '../forms/mass_email_form/mass_email_form';
 import { EditedUser, RowHandlers, buildEditRow, buildReadRow } from './user_table_row';
 import { ActivatedFilter, ManagedUser, USER_ROLES, filterUsers, roleLabel } from './users';
@@ -199,7 +200,7 @@ export class CufUserManagement extends DwgElement {
   }
 
   private showStatus(message: string, error: boolean): void {
-    this.status_message.textContent = message;
+    setSafeHtml(this.status_message, message);
     this.status_message.classList.toggle('error', error);
     this.status_message.classList.toggle('success', !error);
   }

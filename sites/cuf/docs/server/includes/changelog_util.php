@@ -41,7 +41,7 @@ function changelogLabel(mixed $item): string {
   return '';
 }
 
-/** Items of $items that have no equal item left in $others (multiset difference) */
+/** Items of $items with no equal item left in $others (multiset difference) */
 function changelogUnmatched(array $items, array $others): array {
   $counts = array_count_values(array_map('changelogKey', $others));
   $unmatched = array();
@@ -76,7 +76,6 @@ function changelogListDiff(array $old, array $new, string $path): array {
   return $changes;
 }
 
-/** Returns the list of [path, old, new] leaf changes between two decoded json values */
 function changelogDiff(mixed $old, mixed $new, string $path = ''): array {
   if ($old == $new) {
     return array();
@@ -104,7 +103,6 @@ function changelogDiffText(array $changes, int $side): ?string {
   return $lines ? implode("\n", $lines) : null;
 }
 
-/** Logs only the fields that differ between the old and new values */
 function logDiff(mysqli $conn, string $action, string $target, array $old, array $new): void {
   $changes = changelogDiff(json_decode(json_encode($old), true), json_decode(json_encode($new), true));
   if ($changes) {
@@ -112,7 +110,7 @@ function logDiff(mysqli $conn, string $action, string $target, array $old, array
   }
 }
 
-/** Records who changed what; never blocks the change itself if the table is missing */
+/** Never blocks the change itself if the changelog table is missing */
 function logChange(mysqli $conn, string $action, string $target, ?string $old = null, ?string $new = null): void {
   $user_id = (int) ($_SESSION['user_id'] ?? 0);
   $user_email = (string) ($_SESSION['user_email'] ?? '');

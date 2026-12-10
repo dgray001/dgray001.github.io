@@ -386,7 +386,6 @@ function getUserRoleById($conn, int $id): ?string {
   return $row ? $row['role'] : null;
 }
 
-/** Returns the user's email, role and activated flag by id, or null if not found */
 function getManagedUserById($conn, int $id): ?array {
   $stmt = mysqli_stmt_init($conn);
   if (!mysqli_stmt_prepare($stmt, 'SELECT email, role, activated FROM cuf_users WHERE id = ?')) {

@@ -1,3 +1,8 @@
+import { setSafeHtml } from '@core/scripts/sanitize';
+import { web_admin_email } from '@site/config/contact';
+
+const SERVER_ERROR_MESSAGE = `Server error. Please <a href="mailto:${web_admin_email}">report this bug</a>.`;
+
 /** Data structure for all returns to get requests */
 export interface GetResponse<T> {
   success: boolean;
@@ -36,7 +41,7 @@ export async function apiGet<T>(api: string): Promise<GetResponse<T>> {
   }
   return {
     success: false,
-    error_message: 'Server error. Please report this bug.',
+    error_message: SERVER_ERROR_MESSAGE,
   };
 }
 
@@ -96,7 +101,7 @@ export async function apiGetPost<T>(
   }
   return {
     success: false,
-    error_message: 'Server error. Please report this bug.',
+    error_message: SERVER_ERROR_MESSAGE,
   };
 }
 
@@ -125,7 +130,7 @@ export async function apiPost<T = unknown>(
   }
   return {
     success: false,
-    error_message: 'Server error. Please report this bug.',
+    error_message: SERVER_ERROR_MESSAGE,
   };
 }
 
@@ -147,7 +152,7 @@ export async function apiPostCallback(
     await callback();
   } else {
     status_message.setAttribute('style', 'display: block; color: var(--warning-color);');
-    status_message.innerText = response.error_message ?? '';
+    setSafeHtml(status_message, response.error_message ?? '');
   }
 }
 
@@ -168,6 +173,6 @@ export async function apiPostSuccess(
     return true;
   }
   status_message.setAttribute('style', 'display: block; color: var(--warning-color);');
-  status_message.innerText = response.error_message ?? '';
+  setSafeHtml(status_message, response.error_message ?? '');
   return false;
 }

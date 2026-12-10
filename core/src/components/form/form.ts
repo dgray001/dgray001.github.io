@@ -2,6 +2,7 @@ import { DwgElement } from '@core/components/dwg_element';
 import { DwgFormField, FormFieldChangeEventData } from './form_field/form_field';
 import { DwgFormSection } from './form_section/form_section';
 import { until } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 
 import html from './form.html';
 
@@ -82,7 +83,7 @@ export abstract class DwgForm<T> extends DwgElement {
 
   protected messageStatus(el: HTMLDivElement, message: string): void {
     if (message) {
-      el.innerHTML = message;
+      setSafeHtml(el, message);
       el.classList.remove('hide');
     } else {
       el.classList.add('hide');

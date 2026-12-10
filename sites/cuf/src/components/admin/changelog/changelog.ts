@@ -1,6 +1,7 @@
 import { DwgElement } from '@core/components/dwg_element';
 import { DwgSearchInput } from '@core/components/search_input/search_input';
 import { apiPost } from '@core/scripts/api';
+import { setSafeHtml } from '@core/scripts/sanitize';
 
 import html from './changelog.html';
 
@@ -75,7 +76,7 @@ export class CufChangelog extends DwgElement {
       query: this.query,
     });
     if (!response.success || !response.data) {
-      this.status_message.textContent = response.error_message ?? 'Unable to load the changelog';
+      setSafeHtml(this.status_message, response.error_message ?? 'Unable to load the changelog');
       return;
     }
     this.status_message.textContent = '';

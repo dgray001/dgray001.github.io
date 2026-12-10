@@ -1,6 +1,7 @@
 import { DwgElement } from '@core/components/dwg_element';
 import { apiPost } from '@core/scripts/api';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
+import { setSafeHtml } from '@core/scripts/sanitize';
 
 import html from './migrations.html';
 
@@ -28,7 +29,7 @@ export class DwgMigrations extends DwgElement {
   private async refresh(): Promise<void> {
     const res = await apiPost<MigrationStatus[]>('admin_dashboard/migrations', {});
     if (!res.success || !res.data) {
-      this.status_message.innerText = res.error_message ?? 'Unable to load migrations';
+      setSafeHtml(this.status_message, res.error_message ?? 'Unable to load migrations');
       return;
     }
     const next = res.data.find((m) => !m.applied);
@@ -53,7 +54,7 @@ export class DwgMigrations extends DwgElement {
       async () => {
         const res = await apiPost('admin_dashboard/migrations_apply', { name });
         if (!res.success) {
-          this.status_message.innerText = res.error_message ?? 'Unable to apply migration';
+          setSafeHtml(this.status_message, res.error_message ?? 'Unable to apply migration');
           return false;
         }
         await this.refresh();

@@ -1,5 +1,6 @@
 import { apiPost } from '@core/scripts/api';
 import { until } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import { public_recaptcha_site_key } from '@site/config/recaptcha';
 
 /**
@@ -50,7 +51,7 @@ export async function recaptchaCallback(
       }
     } else if (status_message) {
       status_message.classList.add('error');
-      status_message.innerText = response.error_message ?? '';
+      setSafeHtml(status_message, response.error_message ?? '');
     }
     finished = true;
   });

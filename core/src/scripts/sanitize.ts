@@ -72,7 +72,6 @@ interface CleanState {
   doc: Document;
 }
 
-/** Whether a url is relative or uses an allowed scheme */
 export function safeUrl(value: string): boolean {
   const compact = [...value].filter((c) => c.charCodeAt(0) > 32).join('');
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(compact)?.[1];
@@ -125,7 +124,7 @@ function runSanitizer(html: string): { nodes: Node[]; changed: boolean } {
   return { nodes: cleanChildren(parsed.body, state), changed: state.changed || cut_off_tag };
 }
 
-/** Returns html unchanged when it is already clean, else a copy without disallowed content */
+/** Returns the input string itself when nothing was removed, so input and output can be compared */
 export function sanitizeHtml(html: string): string {
   const { nodes, changed } = runSanitizer(html);
   if (!changed) {
@@ -136,12 +135,10 @@ export function sanitizeHtml(html: string): string {
   return container.innerHTML;
 }
 
-/** Whether sanitizing html would change it */
 export function isSanitized(html: string): boolean {
   return !runSanitizer(html).changed;
 }
 
-/** Replaces the element content with sanitized html */
 export function setSafeHtml(el: HTMLElement, html: string): void {
   el.replaceChildren(...runSanitizer(html).nodes);
 }

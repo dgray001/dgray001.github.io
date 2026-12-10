@@ -161,7 +161,7 @@ export class CufFaithFacts extends DwgElement {
   }
 
   private showStatus(success: boolean, message: string): void {
-    this.status_message.innerText = message;
+    setSafeHtml(this.status_message, message);
     this.status_message.classList.toggle('success', success);
     this.status_message.classList.toggle('error', !success);
   }

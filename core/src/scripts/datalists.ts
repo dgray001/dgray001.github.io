@@ -1,5 +1,3 @@
-import { fetchJson } from '@core/data/data_control';
-
 interface MappingData {
   value: string;
   text: string;
@@ -43,7 +41,8 @@ interface CountryData {
 
 /** Returns mapping of countries and 3-letter codes for use in options */
 export async function countriesList(): Promise<MappingData[]> {
-  const country_data = await fetchJson<CountryData[]>('countries.json');
+  const response = await fetch(`${BASE_PATH}/static/countries.json`);
+  const country_data = (await response.json()) as CountryData[];
   const country_array: MappingData[] = [];
   for (const country of country_data) {
     country_array.push({

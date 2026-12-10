@@ -319,7 +319,7 @@ export class CufEditItem extends DwgElement {
 
   private messageStatus(message: string): void {
     if (message) {
-      this.status_message.innerHTML = message;
+      setSafeHtml(this.status_message, message);
       this.status_message.classList.remove('hide');
     } else {
       this.status_message.classList.add('hide');
