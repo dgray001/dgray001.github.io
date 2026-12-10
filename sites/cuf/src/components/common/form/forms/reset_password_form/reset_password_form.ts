@@ -3,7 +3,7 @@ import { DwgInputText } from '@core/components/form/form_field/input_text/input_
 import { loggedIn } from '@core/scripts/session';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { apiPost } from '@core/scripts/api';
-import { getUrlParam, internalHref } from '@core/scripts/url';
+import { getUrlParam, internalHref, navigate, removeUrlParam } from '@core/scripts/url';
 
 import html from './reset_password_form.html';
 
@@ -131,7 +131,8 @@ export class CufResetPasswordForm extends DwgForm<ResetPasswordFormData> {
           if (res.success) {
             const redirect = getUrlParam('redirect');
             if (redirect) {
-              document.location.href = redirect;
+              removeUrlParam('redirect');
+              navigate(redirect);
             } else {
               location.href = internalHref('profile');
             }

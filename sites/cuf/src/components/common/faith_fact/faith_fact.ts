@@ -8,6 +8,7 @@ import { FaithFactData } from '../faith_fact_category/faith_fact_category';
 import html from './faith_fact.html';
 
 import './faith_fact.scss';
+import '@core/components/dialog_box/message_dialog/message_dialog';
 
 export class CufFaithFact extends DwgElement {
   private title_el!: HTMLButtonElement;
@@ -39,7 +40,7 @@ export class CufFaithFact extends DwgElement {
       console.error('Need to set faith fact before attaching to dom');
       return;
     }
-    this.title_el.innerText = this.faith_fact.title.toUpperCase();
+    this.title_el.innerHTML = this.faith_fact.title.toUpperCase();
     if (this.faith_fact.question) {
       this.question_text.innerText = this.faith_fact.question;
     } else {
@@ -51,14 +52,18 @@ export class CufFaithFact extends DwgElement {
       this.content_el.classList.toggle('showing', this.showing);
     });
     const role = getCookie('role');
-    if (hasPermission(role, 'downloadFaithFacts')) {
+    if (hasPermission(role, 'downloadFaithFacts') && this.faith_fact.has_pdf === false) {
+      this.showMissingPdfMessage();
+      this.download.remove();
+    } else if (hasPermission(role, 'downloadFaithFacts')) {
       this.download.addEventListener('click', async () => {
         let filename = this.faith_fact.title
           .toLowerCase()
+          .replace(/<[^>]*>/g, '')
           .trim()
           .replaceAll(' ', '_')
           .replaceAll('-', '_');
-        for (const c of [':', '?', ',', "'", '"', '.', '’', '“', '”', '!']) {
+        for (const c of [':', '?', ',', "'", '"', '.', '‘', '’', '“', '”', '!']) {
           filename = filename.replaceAll(c, '');
         }
         filename = filename.trim();
@@ -66,11 +71,27 @@ export class CufFaithFact extends DwgElement {
           category: this.category_name.toLowerCase().replaceAll(' ', '_').trim(),
           filename,
         });
+        if (!blob) {
+          const dialog = document.createElement('dwg-message-dialog');
+          dialog.setData({ message: 'This faith fact PDF could not be downloaded.' });
+          this.appendChild(dialog);
+          return;
+        }
         downloadBlob(blob, `${filename}.pdf`);
       });
     } else {
       this.download.remove();
     }
+  }
+
+  private showMissingPdfMessage(): void {
+    if (this.content_el.querySelector('.missing-pdf')) {
+      return;
+    }
+    const message = document.createElement('div');
+    message.classList.add('missing-pdf');
+    message.innerText = 'No PDF is available for this faith fact yet.';
+    this.download.after(message);
   }
 
   setFaithFact(faith_fact: FaithFactData, category_name: string) {

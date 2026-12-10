@@ -22,6 +22,7 @@ import {
   editJsonData,
   editLayWitnessData,
   editLinksData,
+  layWitnessFilenameAt,
 } from '../util';
 import { LayWitnessFormData } from '../../forms/lay_witness_form/lay_witness_form';
 import { ChapterData } from '../../../common/chapters_list/chapters_list';
@@ -224,6 +225,10 @@ export class CufEditItem extends DwgElement {
       await recaptchaCallback(
         async () => {
           const form_data = this.edit_form_el.getData() as AdminFormDataType;
+          const old_filename =
+            el.getSectionKey() === 'layWitness'
+              ? layWitnessFilenameAt(el.getCurrentData() as LaywitnessData, this.data_key)
+              : data.titlelink;
           const { new_data, data_edited } = this.addEditData(el, el.getCurrentData(), form_data);
           if (!new_data) {
             return;
@@ -235,7 +240,7 @@ export class CufEditItem extends DwgElement {
             this.getFile(),
             'edited a',
             true,
-            data.titlelink
+            old_filename
           );
         },
         this.edit_form_el.getSubmitButton(),
@@ -302,8 +307,6 @@ export class CufEditItem extends DwgElement {
       return deleteChaptersData(el, old_data as JsonData<ChapterData>, data_deleted, this.data_key);
     } else if (el.getJsonKey() === 'links') {
       return deleteLinksData(old_data as LinksData, this.data_key);
-    } else if (el.getJsonKey() === 'faith_facts') {
-      // TODO: implement
     }
     console.error('Not implemented');
     return { new_data: old_data };

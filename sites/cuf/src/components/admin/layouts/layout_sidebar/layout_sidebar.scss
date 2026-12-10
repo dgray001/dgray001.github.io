@@ -1,0 +1,59 @@
+cuf-layout-sidebar {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 2em;
+
+  > #menu {
+    align-self: flex-start;
+    background-color: var(--card-background-color);
+    border-radius: 20px;
+    box-shadow: 0 0 3px var(--card-box-shadow-color);
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 14em;
+    flex-flow: column nowrap;
+    gap: 0.3em;
+    padding: 0.8em;
+
+    > .menu-button {
+      background-color: transparent;
+      border: none;
+      border-radius: 10px;
+      color: var(--link-text-color);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--size-medium);
+      font-weight: bold;
+      padding: 0.7em 1em;
+      text-align: left;
+
+      &:hover:not(:disabled) {
+        background-color: var(--navigation-hover-color);
+      }
+
+      &.current-el {
+        background-color: var(--navigation-current-color);
+      }
+
+      &:disabled {
+        color: gray;
+        cursor: default;
+      }
+    }
+  }
+
+  > #pane {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+body.mobile {
+  cuf-layout-sidebar {
+    flex-flow: column nowrap;
+
+    > #menu {
+      flex: 0 0 auto;
+    }
+  }
+}

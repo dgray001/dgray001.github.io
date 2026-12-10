@@ -1,7 +1,11 @@
 import { DwgElement } from '@core/components/dwg_element';
-import { JsonData, JsonDataContent, JsonDataSubheader, fetchJson } from '@core/data/data_control';
+import {
+  JsonData,
+  JsonDataContent,
+  JsonDataSubheader,
+  fetchContent,
+} from '@core/data/data_control';
 import { LaywitnessData, LaywitnessIssueData } from '../../common/laywitness_list/laywitness_list';
-import { FaithFactsData } from '../../common/faith_fact_category_list/faith_fact_category_list';
 import { CufNewsForm, NewsFormData } from '../forms/news_form/news_form';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { apiPost } from '@core/scripts/api';
@@ -23,6 +27,8 @@ import {
   getListJsonData,
   getListLaywitnessData,
   getListLinksData,
+  layWitnessFilename,
+  tidyLayWitnessFile,
 } from './util';
 import { CufLayWitnessForm, LayWitnessFormData } from '../forms/lay_witness_form/lay_witness_form';
 import { CufChaptersForm } from '../forms/chapters_form/chapters_form';
@@ -30,11 +36,12 @@ import { ChapterData } from '../../common/chapters_list/chapters_list';
 import { CufSubheaderForm } from '../forms/subheader_form/subheader_form';
 import { LinksData } from '@core/components/links_list/links_list';
 import { CufLinksForm, LinksFormData } from '../forms/links_form/links_form';
-import { CufFaithFactsForm } from '../forms/faith_facts_form/faith_facts_form';
+import { DwgSearchInput } from '@core/components/search_input/search_input';
 
 import html from './dashboard_section.html';
 
 import './dashboard_section.scss';
+import '@core/components/search_input/search_input';
 import '../user_management/user_management';
 import '../forms/jobs_available_form/jobs_available_form';
 import '../forms/lay_witness_form/lay_witness_form';
@@ -43,7 +50,7 @@ import '../forms/position_papers_form/position_papers_form';
 import '../forms/chapters_form/chapters_form';
 import '../forms/subheader_form/subheader_form';
 import '../forms/links_form/links_form';
-import '../forms/faith_facts_form/faith_facts_form';
+import '../faith_facts/faith_facts';
 
 /** All the different admin dashboard forms */
 export type AdminFormType =
@@ -53,8 +60,7 @@ export type AdminFormType =
   | CufLayWitnessForm
   | CufChaptersForm
   | CufSubheaderForm
-  | CufLinksForm
-  | CufFaithFactsForm;
+  | CufLinksForm;
 
 /** All the different admin dashboard form datas */
 export type AdminFormDataType = NewsFormData &
@@ -74,13 +80,14 @@ export type AdminItemData = Partial<JsonDataContent> &
 
 /** All the different admin dashboard form types */
 export type DashboardSectionData =
-  JsonData<JsonDataContent> | LaywitnessData | FaithFactsData | JsonData<ChapterData> | LinksData;
+  JsonData<JsonDataContent> | LaywitnessData | JsonData<ChapterData> | LinksData;
 
 export class CufDashboardSection extends DwgElement {
   private section_title!: HTMLButtonElement;
   private section_body!: HTMLDivElement;
   private edit_button!: HTMLButtonElement;
   private new_button_container!: HTMLDivElement;
+  private list_search!: DwgSearchInput;
   private current_list!: HTMLDivElement;
   private new_form!: HTMLFormElement;
   private status_message!: HTMLDivElement;
@@ -105,6 +112,7 @@ export class CufDashboardSection extends DwgElement {
       'section_body',
       'edit_button',
       'new_button_container',
+      'list_search',
       'current_list',
       'new_form',
       'status_message'
@@ -137,28 +145,28 @@ export class CufDashboardSection extends DwgElement {
     this.tag_key = this.section_key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     this.json_key = this.section_key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
     this.section_title.innerText = this.sectionTitle();
-    if (['userManagement'].includes(this.section_key)) {
+    if (['userManagement', 'faithFacts'].includes(this.section_key)) {
       this.custom_section = true;
       const customSection = document.createElement(`cuf-${this.tag_key}`);
       this.section_body.replaceChildren(customSection);
     } else {
       this.edit_button.innerText = `Edit ${this.sectionTitle()}`;
-      this.current_data = await fetchJson<DashboardSectionData>(
-        `${this.json_key}/${this.json_key}.json`
-      );
+      this.current_data = await fetchContent<DashboardSectionData>(this.json_key);
       this.setNewForm();
       this.setNewButton();
       await this.setCurrentList();
       this.edit_button.addEventListener('click', () => {
         this.currentListOpen(!this.edit_body_open);
       });
-    }
-    if (['faithFacts'].includes(this.section_key)) {
-      this.section_title.disabled = true;
-    } else {
-      this.section_title.addEventListener('click', () => {
-        this.setBodyOpen(!this.body_open);
+      this.list_search.addEventListener('search-changed', (e: Event) => {
+        this.filterList((e as CustomEvent<string>).detail);
       });
+    }
+    this.section_title.addEventListener('click', () => {
+      this.setBodyOpen(!this.body_open);
+    });
+    if (this.hasAttribute('start-open')) {
+      this.setBodyOpen(true);
     }
   }
 
@@ -175,7 +183,7 @@ export class CufDashboardSection extends DwgElement {
       case 'chapters':
         return 'CUF Chapters';
       case 'faithFacts':
-        return 'Faith Facts [not implemented]';
+        return 'Faith Facts';
       case 'jobsAvailable':
         return 'Jobs Available';
       case 'prayer':
@@ -230,9 +238,6 @@ export class CufDashboardSection extends DwgElement {
       this.new_button_container.appendChild(file_label);
       this.new_button_container.appendChild(this.file_input);
       this.new_button_container.appendChild(this.new_form_button);
-    } else if (this.section_key === 'faithFacts') {
-      console.error('implement');
-      return;
     } else {
       console.error('not implemented');
       return;
@@ -293,13 +298,7 @@ export class CufDashboardSection extends DwgElement {
       let filename = '';
       let post_data: File | { filename: string } | undefined = file;
       if (this.section_key === 'layWitness') {
-        filename = `${form_data.volume}/${form_data.volume}.${form_data.issue}-Lay-Witness`;
-        if (form_data.addendum) {
-          filename += `-Addendum${data_added?.addendum}`;
-        } else if (form_data.insert) {
-          filename += `-Insert${data_added?.insert}`;
-        }
-        filename += '.pdf';
+        filename = layWitnessFilename(form_data.volume, data_added as LaywitnessIssueData);
       }
       if (upload_file) {
         // add or edit file
@@ -316,7 +315,7 @@ export class CufDashboardSection extends DwgElement {
         post_data = { filename };
       }
       if (!upload_file || !!post_data) {
-        if (upload_file && !!old_filename) {
+        if (upload_file && !!old_filename && this.section_key === 'positionPapers') {
           const r = await apiPost(`admin_dashboard/${this.json_key}_file_delete`, {
             filename: old_filename,
           });
@@ -332,6 +331,13 @@ export class CufDashboardSection extends DwgElement {
           this.errorStatus(
             r.error_message ?? 'An unknown error occurred trying to upload the file'
           );
+          return;
+        }
+      }
+      if (this.section_key === 'layWitness' && upload_file && !!old_filename) {
+        const error = await tidyLayWitnessFile(old_filename, filename, !!file);
+        if (error) {
+          this.errorStatus(error);
           return;
         }
       }
@@ -387,7 +393,14 @@ export class CufDashboardSection extends DwgElement {
     this.status_message.classList.add('error');
   }
 
+  private filterList(query: string): void {
+    for (const item of this.current_list.children) {
+      item.classList.toggle('hide', !!query && !item.textContent?.toLowerCase().includes(query));
+    }
+  }
+
   private async setCurrentList() {
+    this.list_search.clear();
     if (
       ['jobs_available', 'news', 'position_papers', 'prayer', 'involvement'].includes(this.json_key)
     ) {
@@ -404,8 +417,6 @@ export class CufDashboardSection extends DwgElement {
       );
     } else if (this.json_key === 'links') {
       this.current_list.replaceChildren(...getListLinksData(this, this.current_data as LinksData));
-    } else if (this.json_key === 'faith_facts') {
-      console.error('faith facts not implemented');
     } else {
       console.error('not implemented');
     }
@@ -424,6 +435,7 @@ export class CufDashboardSection extends DwgElement {
   private currentListOpen(edit_body_open: boolean) {
     this.edit_body_open = edit_body_open;
     this.current_list.classList.toggle('show', edit_body_open);
+    this.list_search.classList.toggle('show', edit_body_open);
     this.edit_button.classList.toggle('open', edit_body_open);
     if (edit_body_open) {
       this.toggleNewForm(false);

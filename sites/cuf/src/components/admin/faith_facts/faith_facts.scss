@@ -1,0 +1,68 @@
+cuf-faith-facts {
+  > #toolbar {
+    display: flex;
+    gap: 1em;
+
+    > * {
+      font-size: var(--size-medium);
+      padding: 0.4em;
+    }
+
+    > button {
+      border: 0;
+      margin: 0;
+      width: fit-content;
+
+      &.open {
+        background-color: rgba(150, 150, 150, 0.4);
+        box-shadow: 0 0 3px 3px rgba(0, 0, 0, 0.7);
+        font-weight: bold;
+      }
+    }
+  }
+
+  > #form-wrapper {
+    margin-top: 2em;
+
+    &:not(.show) {
+      display: none;
+    }
+
+    > #pdf-input {
+      display: block;
+      margin-top: 1em;
+    }
+  }
+
+  > #status-message {
+    font-size: var(--size-medium);
+    margin-top: 0.8em;
+    text-align: center;
+
+    &.error {
+      color: red;
+    }
+
+    &.success {
+      color: green;
+    }
+  }
+
+  > #fact-search {
+    margin-top: 2em;
+  }
+
+  > #fact-list > .fact {
+    align-items: center;
+    background-color: rgb(230, 230, 230);
+    display: flex;
+    font-size: var(--size-medium);
+    gap: 0.5em;
+    margin-top: 0.6em;
+    padding: 0.3em 0.6em;
+
+    > .title {
+      flex: 1 1 auto;
+    }
+  }
+}

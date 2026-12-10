@@ -1,4 +1,4 @@
-v1.2i: Fix styles
+v1.2j: Faith facts on admin dashboard
 
 SJF
 

@@ -1,4 +1,4 @@
-import { JsonDataContent, fetchJson } from '@core/data/data_control';
+import { JsonDataContent, fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
 
 import html from './links_list.html';
@@ -24,7 +24,7 @@ export class DwgLinksList extends DwgElement {
   }
 
   protected override async parsedCallback(): Promise<void> {
-    const linksData = await fetchJson<LinksData>('links/links.json');
+    const linksData = await fetchContent<LinksData>('links');
     for (const group of linksData.groups) {
       const header = document.createElement('h2');
       header.classList.add('section-title');

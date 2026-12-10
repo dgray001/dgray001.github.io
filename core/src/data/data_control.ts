@@ -20,6 +20,20 @@ export declare interface JsonDataContent {
   description?: string;
 }
 
+export async function fetchContent<T>(key: string, category?: string): Promise<T> {
+  if (location.hostname.endsWith('.github.io')) {
+    return fetchJson<T>(`${key}/${category ?? key}.json`);
+  }
+  try {
+    const categoryParam = category ? `&category=${category}` : '';
+    const response = await fetch(`${BASE_PATH}/server/content.php?key=${key}${categoryParam}`);
+    return await response.json();
+  } catch (e) {
+    console.error(`Error fetching content: ${e}`);
+    return {} as T;
+  }
+}
+
 /** This function gets the most recent version of the input json data */
 export async function fetchJson<T>(path: string): Promise<T> {
   try {

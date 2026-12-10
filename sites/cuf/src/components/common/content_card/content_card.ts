@@ -1,4 +1,4 @@
-import { JsonData, JsonDataContent, fetchJson } from '@core/data/data_control';
+import { JsonData, JsonDataContent, fetchContent } from '@core/data/data_control';
 import { until } from '@core/scripts/util';
 import { DwgElement } from '@core/components/dwg_element';
 
@@ -55,9 +55,7 @@ export class CufContentCard extends DwgElement {
   }
 
   private async fetchAndSetContent(): Promise<void> {
-    this.json_data = await fetchJson<JsonData<JsonDataContent>>(
-      `${this.content_key}/${this.content_key}.json`
-    );
+    this.json_data = await fetchContent<JsonData<JsonDataContent>>(this.content_key);
     this.setContent();
     if (this.fade_in) {
       this.card_type = ContentCardType.FADE_IN;

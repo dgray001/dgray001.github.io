@@ -6,12 +6,40 @@ import {
   LaywitnessVolumeData,
 } from '../../common/laywitness_list/laywitness_list';
 import { LinkGroupData, LinksData } from '@core/components/links_list/links_list';
+import { apiPost } from '@core/scripts/api';
 import { LayWitnessFormData } from '../forms/lay_witness_form/lay_witness_form';
 import { LinksFormData } from '../forms/links_form/links_form';
 import { CufDashboardSection } from './dashboard_section';
 import { CufEditItem } from './edit_item/edit_item';
 
 import './edit_item/edit_item';
+
+export function layWitnessFilename(volume: number, issue: LaywitnessIssueData): string {
+  const addendum = issue.addendum ? `-Addendum${issue.addendum}` : '';
+  const insert = !addendum && issue.insert ? `-Insert${issue.insert}` : '';
+  return `${volume}/${volume}.${issue.number}-Lay-Witness${addendum}${insert}.pdf`;
+}
+
+export function layWitnessFilenameAt(data: LaywitnessData, data_key: string): string {
+  const [i, j] = data_key.split('-').map((k) => parseInt(k));
+  return layWitnessFilename(data.volumes[i].number, data.volumes[i].issues[j]);
+}
+
+export async function tidyLayWitnessFile(
+  from: string,
+  to: string,
+  replaced: boolean
+): Promise<string> {
+  if (from === to) {
+    return '';
+  }
+  if (replaced) {
+    await apiPost('admin_dashboard/lay_witness_file_delete', { filename: from });
+    return '';
+  }
+  const r = await apiPost('admin_dashboard/lay_witness_file_rename', { from, to });
+  return r.success ? '' : (r.error_message ?? 'Unable to rename the PDF');
+}
 
 /** Adds new data to existing json data */
 export function addNewJsonData(
@@ -177,7 +205,7 @@ export function editLayWitnessData(
   edited: LayWitnessFormData,
   data_key: string
 ): { new_data: LaywitnessData | undefined; data_edited?: LaywitnessIssueData } {
-  const { new_data } = deleteLayWitnessData(el, data, edited, data_key);
+  const { new_data } = deleteLayWitnessData(el, structuredClone(data), edited, data_key);
   if (!new_data) {
     return { new_data: undefined };
   }
@@ -314,8 +342,10 @@ export function editChaptersData(
   new_data: JsonData<ChapterData> | undefined;
   data_edited?: ChapterData | JsonDataSubheader;
 } {
-  if (data_key === 'subheader' || data_key === 'content-empty') {
+  if (data_key === 'subheader') {
     data.subheader = edited as JsonDataSubheader;
+  } else if (data_key === 'content-empty') {
+    data.content_empty = edited as JsonDataSubheader;
   } else {
     const i = parseInt(data_key);
     data.content[i] = edited as ChapterData;

@@ -1,4 +1,4 @@
-import { JsonData, fetchJson } from '@core/data/data_control';
+import { JsonData, fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
 
 import html from './chapters_list.html';
@@ -21,7 +21,7 @@ export class CufChaptersList extends DwgElement {
   }
 
   protected override async parsedCallback(): Promise<void> {
-    const data = await fetchJson<JsonData<ChapterData>>('chapters/chapters.json');
+    const data = await fetchContent<JsonData<ChapterData>>('chapters');
     for (const chapter of data.content) {
       const wrapper = this.addLine('', 'chapter');
       wrapper.appendChild(this.addLine(chapter.name, 'name'));

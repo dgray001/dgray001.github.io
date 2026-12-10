@@ -9,6 +9,27 @@ set_error_handler(function($errno, $errstr, $errfile, $errline) {
   throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
 });
 
+function isSafePdfPath(string $path): bool {
+  return preg_match('/\.pdf$/iD', $path) === 1 && !preg_match('#(^|/)\.\.(/|$)#', $path) && !str_contains($path, "\0");
+}
+
+function renameFile(string $from, string $to): string {
+  if (!is_file($from)) {
+    return 'The current PDF is missing, upload a replacement file';
+  }
+  if (file_exists($to)) {
+    return 'A PDF already exists for that issue';
+  }
+  try {
+    if (!is_dir(dirname($to))) {
+      mkdir(dirname($to), 0777, true);
+    }
+    return rename($from, $to) ? '' : 'Unable to rename the PDF';
+  } catch (ErrorException $e) {
+    return 'Unable to rename the PDF';
+  }
+}
+
 /**
  * delete file given the filepath
  * @param string $filepath

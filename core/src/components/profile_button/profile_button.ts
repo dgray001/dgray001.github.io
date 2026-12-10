@@ -34,7 +34,7 @@ export class DwgProfileButton extends DwgElement {
       this.addLinkRow('profile', 'profile', 'Profile');
       this.addLinkRow(
         'logout',
-        `server/logout.php?hard_redirect=${window.location.href}`,
+        `server/logout.php?hard_redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`,
         'Logout'
       );
     } else {

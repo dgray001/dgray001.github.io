@@ -1,4 +1,4 @@
-import { fetchJson } from '@core/data/data_control';
+import { fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
 
 import html from './laywitness_list.html';
@@ -35,7 +35,7 @@ export class CufLaywitnessList extends DwgElement {
 
   protected override async parsedCallback(): Promise<void> {
     this.classList.add('section');
-    this.data = await fetchJson<LaywitnessData>('lay_witness/lay_witness.json');
+    this.data = await fetchContent<LaywitnessData>('lay_witness');
     for (const v of this.data.volumes) {
       const volume_element = document.createElement('div');
       volume_element.classList.add('section-content');

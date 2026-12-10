@@ -3,7 +3,7 @@ import { CufSidebar } from '../sidebar/sidebar';
 import { getPage, getUrlParam, internalHref } from '@core/scripts/url';
 import { scrollToElement, trim, until } from '@core/scripts/util';
 import { pageToName } from '../../common/util';
-import { JsonData, JsonDataContent, fetchJson } from '@core/data/data_control';
+import { JsonData, JsonDataContent, fetchContent } from '@core/data/data_control';
 
 import html from './secondary_page.html';
 
@@ -68,9 +68,7 @@ export class CufSecondaryPage extends DwgElement {
       );
     }
     if (['position_papers', 'news', 'jobs_available'].includes(this.page)) {
-      const json_data = await fetchJson<JsonData<JsonDataContent>>(
-        `${this.page}/${this.page}.json`
-      );
+      const json_data = await fetchContent<JsonData<JsonDataContent>>(this.page);
       const contents: JsonDataContent[] = [];
       if (json_data.subheader) {
         contents.push(json_data.subheader);

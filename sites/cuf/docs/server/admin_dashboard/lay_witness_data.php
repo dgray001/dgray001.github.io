@@ -21,18 +21,6 @@ if (!hasPermission('layWitness', $_SESSION["user_role"])) {
   exit(1);
 }
 
-require_once(__DIR__ . '/../includes/file_util.php');
+require_once(__DIR__ . '/../includes/content_save.php');
 
-$received_data = file_get_contents('php://input');
-forceFilePutContents($_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/lay_witness.json', $received_data);
-
-$data_control = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/data/data_control.json');
-$json_data = json_decode($data_control, true);
-$json_data['lay_witness/lay_witness.json'] = time();
-forceFilePutContents($_SERVER['DOCUMENT_ROOT'] . '/data/data_control.json', json_encode($json_data));
-
-echo json_encode(array(
-  'success' => true,
-));
-
-exit();
+saveContentResponse('lay_witness', file_get_contents('php://input'));

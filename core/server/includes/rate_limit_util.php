@@ -25,7 +25,11 @@ function enforceApiRateLimit($conn, $ip_address): string {
 
   $select_cmd = 'SELECT request_count, window_start FROM api_rate_limits WHERE ip_address = ?';
   $select_stmt = mysqli_stmt_init($conn);
-  if (!mysqli_stmt_prepare($select_stmt, $select_cmd) || !mysqli_stmt_bind_param($select_stmt, "s", $ip_address) || !mysqli_stmt_execute($select_stmt)) {
+  try {
+    if (!mysqli_stmt_prepare($select_stmt, $select_cmd) || !mysqli_stmt_bind_param($select_stmt, "s", $ip_address) || !mysqli_stmt_execute($select_stmt)) {
+      return '';
+    }
+  } catch (mysqli_sql_exception $e) {
     return '';
   }
   $row = mysqli_fetch_assoc(mysqli_stmt_get_result($select_stmt));

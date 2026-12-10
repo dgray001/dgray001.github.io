@@ -1,4 +1,4 @@
-import { fetchJson } from '@core/data/data_control';
+import { fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
 
 import html from './faith_fact_category.html';
@@ -18,6 +18,7 @@ export declare interface FaithFactData {
   title: string;
   question?: string;
   summary: string;
+  has_pdf?: boolean;
 }
 
 export class CufFaithFactCategory extends DwgElement {
@@ -36,7 +37,7 @@ export class CufFaithFactCategory extends DwgElement {
   protected override async parsedCallback(): Promise<void> {
     const category_name = this.attributes.getNamedItem('category')?.value || '';
     if (!this.json_data) {
-      this.json_data = await fetchJson(`faith_facts/${category_name}.json`);
+      this.json_data = await fetchContent<FaithFactCategoryData>('faith_facts', category_name);
     }
     for (const faith_fact of this.json_data.faith_facts) {
       const faith_fact_el = document.createElement('cuf-faith-fact');

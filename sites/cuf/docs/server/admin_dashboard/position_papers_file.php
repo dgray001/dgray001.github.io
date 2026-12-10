@@ -23,7 +23,15 @@ if (!hasPermission('positionPapers', $_SESSION["user_role"])) {
 
 require_once(__DIR__ . '/../includes/file_util.php');
 
-$filename = $_SERVER['HTTP_X_FILE_NAME'];
+$filename = $_SERVER['HTTP_X_FILE_NAME'] ?? '';
+if (!isSafePdfPath($filename)) {
+  echo json_encode(array(
+    'success' => false,
+    'error_message' => 'Invalid file name',
+  ));
+  exit(1);
+}
+
 $in = fopen('php://input', 'r');
 $filetype = mime_content_type($in);
 

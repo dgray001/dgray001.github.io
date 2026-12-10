@@ -1,4 +1,4 @@
-import { fetchJson } from '@core/data/data_control';
+import { fetchContent } from '@core/data/data_control';
 import { scrollToElement } from '@core/scripts/util';
 import { DwgElement } from '@core/components/dwg_element';
 import {
@@ -40,7 +40,7 @@ export class CufFaithFactCategoryList extends DwgElement {
   }
 
   protected override async parsedCallback(): Promise<void> {
-    const json_data = await fetchJson<FaithFactsData>('faith_facts/faith_facts.json');
+    const json_data = await fetchContent<FaithFactsData>('faith_facts');
     for (const category of json_data.faith_fact_categories) {
       const category_link = document.createElement('div');
       category_link.classList.add('category-link');

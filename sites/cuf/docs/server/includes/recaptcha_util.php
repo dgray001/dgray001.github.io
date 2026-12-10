@@ -25,6 +25,7 @@ function verifyRecaptchaToken($token, $client_ip): bool {
   if (empty($token)) {
     return false;
   }
+  global $config_path;
   require_once(__DIR__ . '/config_path.php');
   require_once($config_path . '/recaptcha_key.php');
 

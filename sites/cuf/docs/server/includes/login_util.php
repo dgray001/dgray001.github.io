@@ -132,8 +132,8 @@ function loginUser($conn, $email, $password): string {
   mysqli_stmt_bind_param($stmt, "dd", $time, $userid);
   mysqli_stmt_execute($stmt);
   $result = mysqli_stmt_affected_rows($stmt);
-  if ($result != 1) {
-    return "Didn't affect exactly one row";
+  if ($result === -1) {
+    return 'Unable to record login';
   }
   return '';
 }

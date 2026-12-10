@@ -1,6 +1,9 @@
 # Dependencies (hoisted to root by npm workspaces, plus any per-workspace .bin)
 node_modules/
 
+# Local dev database and service logs
+.devdb/
+
 # Editor / OS
 .vscode/*
 .DS_Store

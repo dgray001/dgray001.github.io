@@ -26,7 +26,16 @@ require_once(__DIR__ . '/../includes/file_util.php');
 // get post data
 $received_data = json_decode(file_get_contents('php://input'), true);
 
-$err = deleteFile($_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/' . $received_data['filename']);
+$filename = $received_data['filename'] ?? '';
+if (!isSafePdfPath($filename)) {
+  echo json_encode(array(
+    'success' => false,
+    'error_message' => 'Invalid file name',
+  ));
+  exit(1);
+}
+
+$err = deleteFile($_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/' . $filename);
 
 if ($err) {
   echo json_encode(array(

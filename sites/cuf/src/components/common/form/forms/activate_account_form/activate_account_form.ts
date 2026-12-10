@@ -2,7 +2,7 @@ import { apiPost } from '@core/scripts/api';
 import { getCookie } from '@core/scripts/cookies';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { hasPermission, loggedIn } from '@core/scripts/session';
-import { getUrlParam, internalHref } from '@core/scripts/url';
+import { getUrlParam, internalHref, navigate, removeUrlParam } from '@core/scripts/url';
 import { DwgForm } from '@core/components/form/form';
 import { DwgInputText } from '@core/components/form/form_field/input_text/input_text';
 
@@ -131,7 +131,8 @@ export class CufActivateAccountForm extends DwgForm<ActivateAccountFormData> {
           if (res.success) {
             const redirect = getUrlParam('redirect');
             if (redirect) {
-              document.location.href = redirect;
+              removeUrlParam('redirect');
+              navigate(redirect);
             } else {
               location.href = internalHref(
                 hasPermission(getCookie('role'), 'viewAdminDashboard')

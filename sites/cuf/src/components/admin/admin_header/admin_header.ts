@@ -5,6 +5,7 @@ import html from './admin_header.html';
 
 import './admin_header.scss';
 import '../../common/navigation_pane/navigation_pane';
+import '@core/components/profile_button/profile_button';
 
 export class CufAdminHeader extends DwgElement {
   private title_el!: HTMLDivElement;

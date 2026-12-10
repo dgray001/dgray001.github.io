@@ -1,0 +1,12 @@
+dwg-search-input {
+  display: block;
+
+  > .query {
+    border: 1px solid black;
+    border-radius: 3px;
+    box-sizing: border-box;
+    font-size: var(--size-medium);
+    padding: 0.4em 0.6em;
+    width: 100%;
+  }
+}

@@ -33,7 +33,7 @@ export class CufFaithFactsForm extends DwgForm<FaithFactsFormData> {
   }
 
   protected override async _parsedCallback(): Promise<void> {
-    this.submit_button.addEventListener('click', this.submit_callback);
+    this.submit_button.addEventListener('click', () => this.submit_callback());
   }
 
   setSubmitCallback(submit_callback: () => Promise<void>) {

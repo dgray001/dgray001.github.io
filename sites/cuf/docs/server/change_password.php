@@ -24,7 +24,6 @@ $conn = connectToTable();
 $error = changePassword($conn, $user_email, $old_password, $new_password);
 
 if ($error) {
-  endSession();
   echo json_encode(array(
     'success' => false,
     'error_message' => $error,

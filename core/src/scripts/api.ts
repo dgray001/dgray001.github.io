@@ -41,7 +41,11 @@ export async function apiGet<T>(api: string): Promise<GetResponse<T>> {
 }
 
 /** Calls api that returns a blob */
-export async function apiGetFile(api: string, data: ApiRequestData, signal?: AbortSignal): Promise<Blob> {
+export async function apiGetFile(
+  api: string,
+  data: ApiRequestData,
+  signal?: AbortSignal
+): Promise<Blob | null> {
   const is_file = data instanceof File;
   const content_type = is_file ? data.type : 'application/json';
   const filename: string = is_file ? data.name : '';
@@ -56,12 +60,13 @@ export async function apiGetFile(api: string, data: ApiRequestData, signal?: Abo
       body,
       signal,
     });
-    const response_blob = await response.blob();
-    return response_blob;
+    if (response.ok) {
+      return await response.blob();
+    }
   } catch (e) {
     console.error(e);
   }
-  return new Blob();
+  return null;
 }
 
 /** Calls and returns the input post api that returns data */

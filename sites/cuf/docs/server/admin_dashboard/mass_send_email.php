@@ -27,7 +27,7 @@ $received_data = json_decode(file_get_contents('php://input'), true);
 require_once(__DIR__ . '/../includes/db_connection.php');
 require_once(__DIR__ . '/../includes/login_util.php');
 
-$conn = connectToTableWithConfigPath($config_path);
+$conn = connectToTable();
 $users = $received_data["all_users"] ?
   getAllUsers($conn) :
   getAllUsersActivated($conn, $received_data["activated"])

@@ -56,8 +56,16 @@ cuf-dashboard-section {
       }
     }
 
-    > #current-list {
+    > #list-search {
       margin-top: 2em;
+
+      &:not(.show) {
+        display: none;
+      }
+    }
+
+    > #current-list {
+      margin-top: 1em;
 
       &:not(.show) {
         display: none;
@@ -96,5 +104,9 @@ cuf-dashboard-section {
         color: red;
       }
     }
+  }
+
+  &[hide-title] > #section-title {
+    display: none;
   }
 }

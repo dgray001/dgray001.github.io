@@ -177,6 +177,14 @@
       color: #fff;
     }
 
+    &.stacked-helper {
+      margin-bottom: 44px;
+    }
+
+    .helper-error.hide {
+      display: none;
+    }
+
     &.invalid {
       --box-shadow-color: rgb(255, 0, 0);
       --box-shadow-width: 2px;

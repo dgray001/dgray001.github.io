@@ -39,6 +39,9 @@ export abstract class DwgFormField<T extends HTMLElement, R> extends DwgElement 
   private helper_text!: HTMLDivElement;
 
   private default_helper_text = '';
+  private keep_helper_text = false;
+  private hint_el = document.createElement('div');
+  private error_el = document.createElement('div');
   private validators: Validator[] = [];
   private ran_parsed_callback = false;
   private valid = false;
@@ -56,6 +59,7 @@ export abstract class DwgFormField<T extends HTMLElement, R> extends DwgElement 
 
   protected override async parsedCallback(): Promise<void> {
     this.default_helper_text = this.attributes.getNamedItem('helper-text')?.value ?? '';
+    this.keep_helper_text = this.hasAttribute('keep-helper-text');
     this.label_el.innerText = this.attributes.getNamedItem('label')?.value ?? '';
     const flex_option = parseInt(this.attributes.getNamedItem('flex-option')?.value ?? '');
     if (flex_option) {
@@ -72,6 +76,11 @@ export abstract class DwgFormField<T extends HTMLElement, R> extends DwgElement 
     this.helper_text.id = `helper-text-${this.id}`;
     this.helper_text.classList.add('helper-text');
     this.appendChild(this.helper_text);
+    if (this.keep_helper_text) {
+      this.hint_el.innerHTML = this.default_helper_text;
+      this.error_el.classList.add('helper-error');
+      this.helper_text.append(this.hint_el, this.error_el);
+    }
     this.updateHelperText();
     this.form_field.id = `form-field-${this.id}`;
     this.form_field.setAttribute('name', `form-field-${this.id}`);
@@ -156,6 +165,12 @@ export abstract class DwgFormField<T extends HTMLElement, R> extends DwgElement 
   }
 
   private updateHelperText() {
+    if (this.keep_helper_text) {
+      this.error_el.innerHTML = this.validation_error ?? '';
+      this.error_el.classList.toggle('hide', !this.validation_error);
+      this.classList.toggle('stacked-helper', !!this.validation_error);
+      return;
+    }
     if (this.validation_error) {
       this.helper_text.classList.remove('hide');
       this.helper_text.innerHTML = this.validation_error;
