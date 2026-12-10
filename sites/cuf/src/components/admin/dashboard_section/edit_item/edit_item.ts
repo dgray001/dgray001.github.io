@@ -1,6 +1,7 @@
 import { JsonData, JsonDataContent } from '@core/data/data_control';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { until } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import {
   LaywitnessData,
   LaywitnessIssueData,
@@ -100,15 +101,19 @@ export class CufEditItem extends DwgElement {
     await until(() => this.fully_parsed);
     this.data_key = data_key;
     const issue_title = `${volume}.${data.number}: ${data.title}`;
-    let title = issue_title;
-    if (data.insert) {
+    setSafeHtml(this.item_title, issue_title);
+    const label = data.insert
+      ? `[Insert ${data.insert}]`
+      : data.addendum
+        ? `[Addendum ${data.addendum}]`
+        : '';
+    if (label) {
       this.classList.add('indent-1');
-      title = `<span class="float-left">[Insert ${data.insert}]</span>${title}`;
-    } else if (data.addendum) {
-      this.classList.add('indent-1');
-      title = `<span class="float-left">[Addendum ${data.addendum}]</span>${title}`;
+      const label_el = document.createElement('span');
+      label_el.classList.add('float-left');
+      label_el.innerText = label;
+      this.item_title.prepend(label_el);
     }
-    this.item_title.innerHTML = title;
     this.addItemDetails('Title:', issue_title);
     const form_data: LayWitnessFormData = {
       volume,
@@ -195,7 +200,7 @@ export class CufEditItem extends DwgElement {
     name_el.classList.add('name');
     const details_el = document.createElement('div');
     if (details) {
-      details_el.innerHTML = details;
+      setSafeHtml(details_el, details);
     } else {
       details_el.innerText = '-- empty --';
       details_el.classList.add('undefined');

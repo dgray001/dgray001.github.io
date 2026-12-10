@@ -1,5 +1,6 @@
 import { JsonData, JsonDataContent, fetchContent } from '@core/data/data_control';
 import { until } from '@core/scripts/util';
+import { safeUrl, setSafeHtml } from '@core/scripts/sanitize';
 import { DwgElement } from '@core/components/dwg_element';
 
 import html from './content_card.html';
@@ -105,28 +106,46 @@ export class CufContentCard extends DwgElement {
       this.remove();
       return;
     }
-    let not_first = false;
-    let content_list = '';
-    for (const content of contents) {
-      if (not_first) {
-        content_list += '<hr class="element-spacer">';
-      }
-      content_list += '<div class="content-element"';
-      if (content['title']) {
-        if (content['titlelink']) {
-          content_list += ` class="element-with-title"><div class="element-title"><a href="${content['titlelink']}" onclick="event.stopPropagation()">${content['title']}</a></div`;
-        } else {
-          content_list += ` class="element-with-title"><div class="element-title">${content['title']}</div`;
-        }
-      }
-      if (content['description']) {
-        content_list += `>${content['description']}</div>`;
-      } else {
-        content_list += '></div>';
-      }
-      not_first = true;
+    const spacer = (): HTMLHRElement => {
+      const hr = document.createElement('hr');
+      hr.classList.add('element-spacer');
+      return hr;
+    };
+    this.content.replaceChildren(
+      ...contents.flatMap((content, i) => {
+        const element = this.contentElement(content);
+        return i ? [spacer(), element] : [element];
+      })
+    );
+  }
+
+  private contentElement(content: JsonDataContent): HTMLDivElement {
+    const element = document.createElement('div');
+    element.classList.add('content-element');
+    if (content.title) {
+      element.appendChild(this.titleElement(content.title, content.titlelink));
     }
-    this.content.innerHTML = content_list;
+    if (content.description) {
+      const description = document.createElement('div');
+      setSafeHtml(description, content.description);
+      element.appendChild(description);
+    }
+    return element;
+  }
+
+  private titleElement(title: string, titlelink?: string): HTMLDivElement {
+    const element = document.createElement('div');
+    element.classList.add('element-title');
+    if (!titlelink || !safeUrl(titlelink)) {
+      setSafeHtml(element, title);
+      return element;
+    }
+    const link = document.createElement('a');
+    link.href = titlelink;
+    link.addEventListener('click', (e) => e.stopPropagation());
+    setSafeHtml(link, title);
+    element.appendChild(link);
+    return element;
   }
 
   private fadeInLogic() {

@@ -1,5 +1,6 @@
 import { JsonData, fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
+import { setSafeHtml } from '@core/scripts/sanitize';
 
 import html from './chapters_list.html';
 
@@ -53,7 +54,7 @@ export class CufChaptersList extends DwgElement {
   private addLine(html: string, cls: string): HTMLDivElement {
     const line = document.createElement('div');
     line.classList.add(cls);
-    line.innerHTML = html;
+    setSafeHtml(line, html);
     return line;
   }
 }

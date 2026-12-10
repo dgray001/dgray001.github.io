@@ -1,5 +1,6 @@
 import { JsonDataContent, fetchContent } from '@core/data/data_control';
 import { DwgElement } from '@core/components/dwg_element';
+import { setSafeHtml } from '@core/scripts/sanitize';
 
 import html from './links_list.html';
 
@@ -28,13 +29,16 @@ export class DwgLinksList extends DwgElement {
     for (const group of linksData.groups) {
       const header = document.createElement('h2');
       header.classList.add('section-title');
-      header.innerHTML = group.subheader;
+      setSafeHtml(header, group.subheader);
       this.appendChild(header);
       const content = document.createElement('div');
       content.classList.add('section-content');
       for (const link of group.links) {
         const p = document.createElement('p');
-        p.innerHTML = `<a href="${link.titlelink}">${link.title}</a><br>${link.description ?? ''}`;
+        setSafeHtml(
+          p,
+          `<a href="${link.titlelink}">${link.title}</a><br>${link.description ?? ''}`
+        );
         content.appendChild(p);
       }
       this.appendChild(content);

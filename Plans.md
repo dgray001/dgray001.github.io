@@ -1,4 +1,4 @@
-v1.2k: CUF release
+v1.2l: Sanitize inner html
 
 SJF
 

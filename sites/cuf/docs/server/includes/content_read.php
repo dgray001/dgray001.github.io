@@ -52,7 +52,7 @@ function readFaithFactCategory(mysqli $conn, string $slug): ?array {
   if (!$category) {
     return null;
   }
-  require_once(__DIR__ . '/config_path.php');
+  require(__DIR__ . '/config_path.php');
   $facts = selectRows($conn, 'SELECT id, title, question, summary, pdf_filename FROM cuf_faith_facts WHERE category_id = ? ORDER BY position, id', (string) $category['id']);
   $facts = array_map(function (array $fact) use ($config_path, $slug): array {
     $fact['has_pdf'] = is_file($config_path . "faith_fact_pdfs/$slug/" . basename($fact['pdf_filename']) . '.pdf');

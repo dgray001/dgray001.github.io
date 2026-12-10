@@ -4,6 +4,7 @@ import { fetchContent } from '@core/data/data_control';
 import { apiPost } from '@core/scripts/api';
 import { recaptchaCallback } from '@core/scripts/recaptcha';
 import { renameFile } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import {
   FaithFactCategoryData,
   FaithFactData,
@@ -94,7 +95,7 @@ export class CufFaithFacts extends DwgElement {
     row.dataset.text = `${fact.title} ${fact.question ?? ''} ${fact.summary}`.toLowerCase();
     const title = document.createElement('span');
     title.classList.add('title');
-    title.innerText = fact.title;
+    setSafeHtml(title, fact.title);
     const edit = this.rowButton('Edit', () => this.openForm(fact));
     const remove = this.rowButton('Delete', () => this.confirmDelete(fact));
     row.append(title, edit, remove);

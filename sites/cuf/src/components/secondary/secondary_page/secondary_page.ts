@@ -3,6 +3,7 @@ import { CufSidebar } from '../sidebar/sidebar';
 import { getPage, getUrlParam, internalHref } from '@core/scripts/url';
 import { scrollToElement, trim, until } from '@core/scripts/util';
 import { pageToName } from '../../common/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import { JsonData, JsonDataContent, fetchContent } from '@core/data/data_control';
 
 import html from './secondary_page.html';
@@ -92,9 +93,9 @@ export class CufSecondaryPage extends DwgElement {
           const subtitle = document.createElement('h3');
           subtitle.classList.add('section-subtitle');
           if (content.titlelink) {
-            subtitle.innerHTML = `<i><a href="${content.titlelink}">${content.title}</a></i>`;
+            setSafeHtml(subtitle, `<i><a href="${content.titlelink}">${content.title}</a></i>`);
           } else {
-            subtitle.innerHTML = `<i>${content.title}</i>`;
+            setSafeHtml(subtitle, `<i>${content.title}</i>`);
           }
           section.appendChild(subtitle);
         } else {
@@ -103,7 +104,7 @@ export class CufSecondaryPage extends DwgElement {
         if (content.description) {
           section_content.classList.add('section-content');
           const section_p = document.createElement('p');
-          section_p.innerHTML = content.description;
+          setSafeHtml(section_p, content.description);
           section_content.appendChild(section_p);
           section.appendChild(section_content);
         }

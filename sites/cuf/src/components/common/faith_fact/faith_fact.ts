@@ -2,6 +2,7 @@ import { apiGetFile } from '@core/scripts/api';
 import { getCookie } from '@core/scripts/cookies';
 import { hasPermission } from '@core/scripts/session';
 import { downloadBlob } from '@core/scripts/util';
+import { setSafeHtml } from '@core/scripts/sanitize';
 import { DwgElement } from '@core/components/dwg_element';
 import { FaithFactData } from '../faith_fact_category/faith_fact_category';
 
@@ -40,13 +41,13 @@ export class CufFaithFact extends DwgElement {
       console.error('Need to set faith fact before attaching to dom');
       return;
     }
-    this.title_el.innerHTML = this.faith_fact.title.toUpperCase();
+    setSafeHtml(this.title_el, this.faith_fact.title.toUpperCase());
     if (this.faith_fact.question) {
-      this.question_text.innerText = this.faith_fact.question;
+      setSafeHtml(this.question_text, this.faith_fact.question);
     } else {
       this.question.remove();
     }
-    this.summary_text.innerText = this.faith_fact.summary;
+    setSafeHtml(this.summary_text, this.faith_fact.summary);
     this.title_el.addEventListener('click', () => {
       this.showing = !this.showing;
       this.content_el.classList.toggle('showing', this.showing);
