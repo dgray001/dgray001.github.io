@@ -17,6 +17,7 @@ export const adminSections: AdminSectionInfo[] = [
   { key: 'involvement', title: 'Join Us Sidebar', available: true },
   { key: 'faithFacts', title: 'Faith Facts', available: true },
   { key: 'links', title: 'Links', available: true },
+  { key: 'changelog', title: 'Changelog', available: true },
 ];
 
 export function visibleSections(role: string): AdminSectionInfo[] {

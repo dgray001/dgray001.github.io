@@ -12,6 +12,11 @@ try {
   $error = 'Migration failed: ' . $e->getMessage();
 }
 
+if (!$error) {
+  require_once(__DIR__ . '/../includes/changelog_util.php');
+  logChange(connectToTable(), 'migration', $data['name']);
+}
+
 echo json_encode(array(
   'success' => !$error,
   'error_message' => $error,

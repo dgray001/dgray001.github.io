@@ -1,4 +1,4 @@
-v1.2l: Sanitize inner html
+v1.2m: Changelog on admin dashboard
 
 SJF
 
@@ -17,17 +17,11 @@ Plans:
  - Add ability to link to any section title by name
  - Harden site by not relying on cookies for login (return login info when you login and save it alternatively)
 
-Bugs:
-
 Admin Dashboard:
- - Changelog on server including time stamps and who changed it
  - Don't upload position paper if it already exists
 
 Content Cards:
  - For news and position papers: only show 3 and expand to see more (3 more at a time)
-
-Faith Facts:
- - Category list button needs to remove ripple if page unfocused
 
 Pages:
  - Add meta descriptions up to 270 characters (verify?)

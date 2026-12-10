@@ -38,6 +38,10 @@ if (!isSafePdfPath($from) || !isSafePdfPath($to)) {
 
 $folder = $_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/';
 $err = renameFile($folder . $from, $folder . $to);
+if (!$err) {
+  require_once(__DIR__ . '/../includes/changelog_util.php');
+  logChange($conn, 'lay_witness_file_rename', $to, $from, $to);
+}
 
 echo json_encode(array(
   'success' => !$err,

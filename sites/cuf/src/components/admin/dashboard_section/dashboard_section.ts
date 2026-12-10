@@ -43,6 +43,7 @@ import html from './dashboard_section.html';
 import './dashboard_section.scss';
 import '@core/components/search_input/search_input';
 import '../user_management/user_management';
+import '../changelog/changelog';
 import '../forms/jobs_available_form/jobs_available_form';
 import '../forms/lay_witness_form/lay_witness_form';
 import '../forms/news_form/news_form';
@@ -145,7 +146,7 @@ export class CufDashboardSection extends DwgElement {
     this.tag_key = this.section_key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     this.json_key = this.section_key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
     this.section_title.innerText = this.sectionTitle();
-    if (['userManagement', 'faithFacts'].includes(this.section_key)) {
+    if (['userManagement', 'faithFacts', 'changelog'].includes(this.section_key)) {
       this.custom_section = true;
       const customSection = document.createElement(`cuf-${this.tag_key}`);
       this.section_body.replaceChildren(customSection);
@@ -174,6 +175,8 @@ export class CufDashboardSection extends DwgElement {
     switch (this.section_key) {
       case 'userManagement':
         return 'User Management';
+      case 'changelog':
+        return 'Changelog';
       case 'layWitness':
         return 'Lay Witness';
       case 'positionPapers':

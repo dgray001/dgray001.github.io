@@ -37,5 +37,12 @@ function migrations(): array {
       Closure::fromCallable('renameFaithFactPdfs'),
       Closure::fromCallable('addOrphanFaithFacts'),
     ),
+    '005_changelog' => array(
+      'CREATE TABLE IF NOT EXISTS cuf_changelog (
+        id INT AUTO_INCREMENT PRIMARY KEY, changed_at BIGINT NOT NULL, user_id INT NOT NULL,
+        user_email VARCHAR(320) NOT NULL, action VARCHAR(64) NOT NULL, target VARCHAR(512) NOT NULL,
+        old_value TEXT, new_value TEXT, INDEX changed_at_index (changed_at)
+      ) DEFAULT CHARSET=utf8mb4',
+    ),
   );
 }

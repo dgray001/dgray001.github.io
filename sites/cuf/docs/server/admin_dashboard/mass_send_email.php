@@ -49,6 +49,9 @@ foreach ($emails as $email) {
   }
 }
 
+require_once(__DIR__ . '/../includes/changelog_util.php');
+logChange($conn, 'mass_email', $received_data["subject"], null, "$sent_count sent, " . count($errors) . ' failed');
+
 echo json_encode(array(
   'success' => true,
   'data' => array(

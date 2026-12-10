@@ -63,6 +63,7 @@ export class CufFaithFactCategoryList extends DwgElement {
       });
     }
     document.addEventListener('mouseup', this.removeRipples.bind(this));
+    window.addEventListener('blur', this.removeRipples.bind(this));
     this.category_container.addEventListener('mouseover', () => {
       if (!document.body.classList.contains('mobile')) {
         document.body.style.overflow = 'hidden';

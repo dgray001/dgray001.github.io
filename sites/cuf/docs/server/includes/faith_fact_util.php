@@ -2,6 +2,11 @@
 
 require_once(__DIR__ . '/force_include.php');
 require_once(__DIR__ . '/file_util.php');
+require_once(__DIR__ . '/changelog_util.php');
+
+function faithFactLogFields(string $category, string $title, ?string $question, string $summary): array {
+  return array('category' => $category, 'title' => $title, 'question' => $question, 'summary' => $summary);
+}
 
 function faithFactPath(string $slug, string $filename): string {
   global $config_path;
@@ -34,6 +39,7 @@ function deleteFaithFact(mysqli $conn, int $id): string {
     return 'Unable to delete the PDF';
   }
   runQuery($conn, 'DELETE FROM cuf_faith_facts WHERE id = ?', (string) $id);
+  logDiff($conn, 'faith_fact_delete', $fact['title'], faithFactLogFields($fact['slug'], $fact['title'], $fact['question'], $fact['summary']), array());
   return '';
 }
 
@@ -45,7 +51,13 @@ function saveFaithFactPdf(mysqli $conn, int $id, string $content): string {
   if ((new finfo(FILEINFO_MIME_TYPE))->buffer($content) !== 'application/pdf') {
     return 'Faith fact upload must be a pdf';
   }
-  return forceFilePutContents(faithFactPath($fact['slug'], $fact['pdf_filename']), $content) ? 'Unable to save the PDF' : '';
+  $path = faithFactPath($fact['slug'], $fact['pdf_filename']);
+  $existed = is_file($path);
+  $error = forceFilePutContents($path, $content) ? 'Unable to save the PDF' : '';
+  if (!$error) {
+    logChange($conn, 'faith_fact_pdf', $fact['title'], $existed ? $fact['pdf_filename'] . '.pdf' : null, $fact['pdf_filename'] . '.pdf');
+  }
+  return $error;
 }
 
 function writeFaithFact(mysqli $conn, ?array $old, int $category, array $fields): int {
@@ -94,6 +106,8 @@ function saveFaithFact(mysqli $conn, array $data): array {
   } catch (mysqli_sql_exception $e) {
     return array(null, 'Unable to save faith fact: ' . $e->getMessage());
   }
+  $old_fields = $old ? faithFactLogFields($old['slug'], $old['title'], $old['question'], $old['summary']) : array();
+  logDiff($conn, $old ? 'faith_fact_edit' : 'faith_fact_add', $title, $old_fields, faithFactLogFields($data['category'], $title, $data['question'] ?? null, $data['summary']));
   $error = $moved && is_file($from) ? moveFaithFactPdf($from, $to, faithFactPdfUsers($conn, $old['category_id'], $old['pdf_filename']) > 0) : '';
   return array($id, $error);
 }

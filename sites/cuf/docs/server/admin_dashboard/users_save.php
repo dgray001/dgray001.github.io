@@ -43,7 +43,8 @@ if (!in_array($role, array('admin', 'admin_assistant', 'employee', 'member'), tr
 }
 
 $conn = connectToTable();
-$current_role = getUserRoleById($conn, $id);
+$current = getManagedUserById($conn, $id);
+$current_role = $current['role'] ?? null;
 if ($current_role === null) {
   failUserSave('User doesn\'t exist');
 }
@@ -58,6 +59,9 @@ $error = updateManagedUser($conn, $id, $email, $role, $activated);
 if ($error) {
   failUserSave($error);
 }
+
+require_once(__DIR__ . '/../includes/changelog_util.php');
+logDiff($conn, 'user_edit', $current['email'], $current, array('email' => $email, 'role' => $role, 'activated' => $activated));
 
 echo json_encode(array(
   'success' => true,

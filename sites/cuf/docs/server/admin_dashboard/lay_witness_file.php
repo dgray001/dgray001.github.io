@@ -43,7 +43,11 @@ if ($filetype !== 'application/pdf') {
   exit(1);
 }
 
-$err = forceFilePutContents($_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/' . $filename, $in);
+require_once(__DIR__ . '/../includes/changelog_util.php');
+
+$path = $_SERVER['DOCUMENT_ROOT'] . '/data/lay_witness/' . $filename;
+$existed = is_file($path);
+$err = forceFilePutContents($path, $in);
 
 if ($err) {
   echo json_encode(array(
@@ -51,6 +55,7 @@ if ($err) {
     'error_message' => 'Error attempting to create file: ' . $err,
   ));
 } else {
+  logChange($conn, 'lay_witness_file', $filename, $existed ? $filename : null, $filename);
   echo json_encode(array(
     'success' => true,
   ));

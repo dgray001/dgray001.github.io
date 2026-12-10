@@ -5,6 +5,7 @@
   "prayer": ["admin_assistant"],
   "involvement": ["admin_assistant"],
   "userManagement": ["admin_assistant"],
+  "changelog": ["admin_assistant"],
   "sendEmail": [],
   "viewAdminDashboard": ["admin_assistant", "employee"],
   "layWitness": ["admin_assistant", "employee"],

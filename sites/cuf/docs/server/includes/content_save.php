@@ -3,6 +3,8 @@
 require_once(__DIR__ . '/force_include.php');
 require_once(__DIR__ . '/db_connection.php');
 require_once(__DIR__ . '/migration_util.php');
+require_once(__DIR__ . '/content_read.php');
+require_once(__DIR__ . '/changelog_util.php');
 
 function contentInDb(mysqli $conn): bool {
   return in_array('003_import_content', appliedMigrations($conn), true);
@@ -25,9 +27,11 @@ function saveContentResponse(string $key, string $raw): never {
   } else {
     try {
       prepareContentConnection($conn);
+      $old = readContent($conn, $key);
       mysqli_begin_transaction($conn);
       replaceContent($conn, $key, json_decode($raw, true));
       mysqli_commit($conn);
+      logDiff($conn, 'content_save', $key, $old, json_decode($raw, true) ?? array());
     } catch (RuntimeException $e) {
       mysqli_rollback($conn);
       $error = 'Unable to save: ' . $e->getMessage();

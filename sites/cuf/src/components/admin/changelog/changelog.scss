@@ -1,0 +1,53 @@
+cuf-changelog {
+  > #count-line {
+    font-size: var(--size-medium);
+    margin: 1.5em 0 0.5em;
+  }
+
+  > #table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+
+    > #changelog-table {
+      border-collapse: collapse;
+      font-size: var(--size-small);
+      width: 100%;
+
+      th,
+      td {
+        padding: 0.4em 0.8em;
+        text-align: left;
+        vertical-align: top;
+        white-space: pre-wrap;
+      }
+
+      td:nth-child(n + 5) {
+        min-width: 20em;
+      }
+
+      thead th {
+        border-bottom: 2px solid black;
+      }
+
+      tbody tr:not(:last-child) td {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  > #pager {
+    align-items: center;
+    display: flex;
+    font-size: var(--size-medium);
+    gap: 1em;
+    justify-content: center;
+    margin-top: 1em;
+  }
+
+  > #status-message {
+    color: red;
+    font-size: var(--size-medium);
+    margin-top: 0.8em;
+    text-align: center;
+  }
+}

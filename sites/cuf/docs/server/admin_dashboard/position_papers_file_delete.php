@@ -43,6 +43,8 @@ if ($err) {
     'error_message' => 'Error attempting to delete file: ' . $err,
   ));
 } else {
+  require_once(__DIR__ . '/../includes/changelog_util.php');
+  logChange($conn, 'position_paper_file_delete', $filename, $filename);
   echo json_encode(array(
     'success' => true,
   ));

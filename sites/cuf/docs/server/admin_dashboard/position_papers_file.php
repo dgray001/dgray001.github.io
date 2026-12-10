@@ -43,7 +43,12 @@ if ($filetype !== 'application/pdf') {
   exit(1);
 }
 
-forceFilePutContents($_SERVER['DOCUMENT_ROOT'] . '/data/position_papers/' . $filename, $in);
+require_once(__DIR__ . '/../includes/changelog_util.php');
+
+$path = $_SERVER['DOCUMENT_ROOT'] . '/data/position_papers/' . $filename;
+$existed = is_file($path);
+forceFilePutContents($path, $in);
+logChange($conn, 'position_paper_file', $filename, $existed ? $filename : null, $filename);
 
 echo json_encode(array(
   'success' => true,
