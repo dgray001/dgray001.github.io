@@ -28,14 +28,11 @@ require_once(__DIR__ . '/../includes/db_connection.php');
 require_once(__DIR__ . '/../includes/login_util.php');
 
 $conn = connectToTable();
-$users = $received_data["all_users"] ?
-  getAllUsers($conn) :
-  getAllUsersActivated($conn, $received_data["activated"])
-;
-if (is_string($users)) {
+$emails = getUserEmailsByIds($conn, $received_data["user_ids"] ?? array());
+if (is_string($emails)) {
   echo json_encode(array(
     'success' => false,
-    'error_message' => $users,
+    'error_message' => $emails,
   ));
   exit(1);
 }
@@ -44,11 +41,11 @@ require_once(__DIR__ . '/../includes/send_email.php');
 
 $sent_count = 0;
 $errors = [];
-foreach ($users as $user) {
-  if (sendEmail($user["email"], $received_data["subject"], $received_data["body"])) {
+foreach ($emails as $email) {
+  if (sendEmail($email, $received_data["subject"], $received_data["body"])) {
     $sent_count++;
   } else {
-    $errors[] = 'Email failed to send to ' . $user["email"];
+    $errors[] = 'Email failed to send to ' . $email;
   }
 }
 

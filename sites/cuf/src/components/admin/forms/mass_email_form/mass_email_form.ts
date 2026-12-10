@@ -15,15 +15,13 @@ import { recaptchaCallback } from '@core/scripts/recaptcha';
 
 /** Data captured in a mass email form */
 export declare interface MassEmailData {
-  all_users: boolean;
-  activated: boolean;
+  user_ids: number[];
   subject: string;
   body: string;
 }
 
 export class CufMassEmailForm extends DwgForm<MassEmailData> {
-  private checkbox_all_users!: DwgCheckbox;
-  private checkbox_activated_users!: DwgCheckbox;
+  private user_ids: number[] = [];
   private email_subject!: DwgInputText;
   private email_body!: DwgTextArea;
   private send_email_button!: HTMLButtonElement;
@@ -36,8 +34,6 @@ export class CufMassEmailForm extends DwgForm<MassEmailData> {
     super();
     this.htmlString = html;
     this.configureForm([
-      'checkbox_all_users',
-      'checkbox_activated_users',
       'email_subject',
       'email_body',
       'checkbox_confirm_email',
@@ -47,7 +43,6 @@ export class CufMassEmailForm extends DwgForm<MassEmailData> {
   }
 
   protected override async _parsedCallback(): Promise<void> {
-    this.checkbox_all_users.setData(true);
     this.send_email_button.addEventListener('click', async () => {
       if (!this.validate()) {
         return;
@@ -120,13 +115,7 @@ export class CufMassEmailForm extends DwgForm<MassEmailData> {
   }
 
   protected override formFieldChangedEvent(data: FormFieldChangeEventData) {
-    if (data.form_field_key === 'checkbox_all_users') {
-      if (data.new_data) {
-        this.checkbox_activated_users.classList.add('hide');
-      } else {
-        this.checkbox_activated_users.classList.remove('hide');
-      }
-    } else if (data.form_field_key === 'checkbox_confirm_email') {
+    if (data.form_field_key === 'checkbox_confirm_email') {
       if (data.new_data) {
         this.send_emails_button.classList.add('show');
         this.checkbox_confirm_email.disable();
@@ -139,18 +128,20 @@ export class CufMassEmailForm extends DwgForm<MassEmailData> {
     }
   }
 
+  setRecipients(user_ids: number[]): void {
+    this.user_ids = user_ids;
+  }
+
   getData(): MassEmailData {
     return {
-      all_users: this.checkbox_all_users.getData() ?? false,
-      activated: this.checkbox_activated_users.getData() ?? true,
+      user_ids: this.user_ids,
       subject: this.email_subject.getData() ?? '',
       body: this.email_body.getData() ?? '',
     };
   }
 
   protected _setData(data: MassEmailData): void {
-    this.checkbox_all_users.setData(data.all_users ?? false);
-    this.checkbox_activated_users.setData(data.activated ?? true);
+    this.user_ids = data.user_ids ?? [];
     this.email_subject.setData(data.subject ?? '');
     this.email_body.setData(data.body ?? '');
   }

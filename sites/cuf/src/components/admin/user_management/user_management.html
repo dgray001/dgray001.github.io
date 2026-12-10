@@ -1,1 +1,39 @@
-<cuf-mass-email-form id="mass-email-form"></cuf-mass-email-form>
+<div id="toolbar">
+  <dwg-search-input id="user-search" placeholder="Search users by email"></dwg-search-input>
+  <select id="role-filter"></select>
+  <select id="activated-filter">
+    <option value="">All activation states</option>
+    <option value="yes">Activated</option>
+    <option value="no">Not activated</option>
+  </select>
+  <button id="email-button">Email Selected</button>
+</div>
+
+<div id="email-wrapper">
+  <div id="email-recipients"></div>
+  <cuf-mass-email-form id="mass-email-form"></cuf-mass-email-form>
+</div>
+
+<div id="count-line"></div>
+
+<table id="users-table">
+  <thead>
+    <tr>
+      <th><input id="select-all" type="checkbox" title="Select all matching users" /></th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Activated</th>
+      <th>Last Login</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="users-body"></tbody>
+</table>
+
+<div id="pager">
+  <button id="prev-page">Previous</button>
+  <span id="page-label"></span>
+  <button id="next-page">Next</button>
+</div>
+
+<div id="status-message"></div>

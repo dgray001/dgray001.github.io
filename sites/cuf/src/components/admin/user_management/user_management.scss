@@ -1,0 +1,95 @@
+cuf-user-management {
+  > #toolbar {
+    align-items: center;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1em;
+
+    > * {
+      font-size: var(--size-medium);
+      padding: 0.4em;
+    }
+
+    > button {
+      border: 0;
+      margin: 0;
+      width: fit-content;
+
+      &.open {
+        background-color: rgba(150, 150, 150, 0.4);
+        box-shadow: 0 0 3px 3px rgba(0, 0, 0, 0.7);
+        font-weight: bold;
+      }
+    }
+  }
+
+  > #email-wrapper {
+    margin-top: 2em;
+
+    &:not(.show) {
+      display: none;
+    }
+
+    > #email-recipients {
+      font-size: var(--size-medium);
+      font-weight: bold;
+      margin-bottom: 1em;
+    }
+  }
+
+  > #count-line {
+    font-size: var(--size-medium);
+    margin: 1.5em 0 0.5em;
+  }
+
+  > #users-table {
+    border-collapse: collapse;
+    font-size: var(--size-medium);
+    width: 100%;
+
+    th,
+    td {
+      padding: 0.4em 0.8em;
+      text-align: left;
+    }
+
+    thead th {
+      border-bottom: 2px solid black;
+    }
+
+    tbody tr:not(:last-child) td {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    tbody tr.editing {
+      background-color: rgba(150, 150, 150, 0.2);
+    }
+
+    td > button {
+      margin-right: 0.5em;
+    }
+  }
+
+  > #pager {
+    align-items: center;
+    display: flex;
+    font-size: var(--size-medium);
+    gap: 1em;
+    justify-content: center;
+    margin-top: 1em;
+  }
+
+  > #status-message {
+    font-size: var(--size-medium);
+    margin-top: 0.8em;
+    text-align: center;
+
+    &.error {
+      color: red;
+    }
+
+    &.success {
+      color: green;
+    }
+  }
+}

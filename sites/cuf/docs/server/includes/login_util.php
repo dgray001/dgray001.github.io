@@ -350,6 +350,78 @@ function getAllUsers($conn) {
 
 
 /**
+ * Returns every user as shown on the user management page, or an error message
+ *
+ * @param mysqli $conn The MySQLi database connection object
+ */
+function getManagedUsers($conn) {
+  $cmd = 'SELECT id, email, role, activated, last_logged_in FROM cuf_users ORDER BY email';
+  $result = mysqli_query($conn, $cmd);
+  if ($result === false) {
+    return 'Command execution failed';
+  }
+  $results = [];
+  while ($row = mysqli_fetch_assoc($result)) {
+    $results[] = array(
+      'id' => (int) $row['id'],
+      'email' => $row['email'],
+      'role' => $row['role'],
+      'activated' => (bool) $row['activated'],
+      'last_logged_in' => $row['last_logged_in'] === null ? null : (int) $row['last_logged_in'],
+    );
+  }
+  mysqli_free_result($result);
+  return $results;
+}
+
+/** Returns the role of the user with the input id, or null if there is no such user */
+function getUserRoleById($conn, int $id): ?string {
+  $stmt = mysqli_stmt_init($conn);
+  if (!mysqli_stmt_prepare($stmt, 'SELECT role FROM cuf_users WHERE id = ?')) {
+    return null;
+  }
+  mysqli_stmt_bind_param($stmt, "i", $id);
+  mysqli_stmt_execute($stmt);
+  $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+  return $row ? $row['role'] : null;
+}
+
+/** Returns the emails of the users with the input ids, or an error message */
+function getUserEmailsByIds($conn, array $ids) {
+  $ids = array_map('intval', $ids);
+  if (count($ids) === 0) {
+    return array();
+  }
+  $placeholders = implode(',', array_fill(0, count($ids), '?'));
+  $stmt = mysqli_stmt_init($conn);
+  if (!mysqli_stmt_prepare($stmt, "SELECT email FROM cuf_users WHERE id IN ($placeholders)")) {
+    return 'Server can\'t look up these users at this time';
+  }
+  mysqli_stmt_bind_param($stmt, str_repeat('i', count($ids)), ...$ids);
+  if (!mysqli_stmt_execute($stmt)) {
+    return 'Command execution failed';
+  }
+  $result = mysqli_stmt_get_result($stmt);
+  return array_column(mysqli_fetch_all($result, MYSQLI_ASSOC), 'email');
+}
+
+/** Returns error message */
+function updateManagedUser($conn, int $id, string $email, string $role, bool $activated): string {
+  $stmt = mysqli_stmt_init($conn);
+  if (!mysqli_stmt_prepare($stmt, 'UPDATE cuf_users SET email = ?, role = ?, activated = ? WHERE id = ?')) {
+    return 'Server can\'t update this user at this time';
+  }
+  $activated_flag = $activated ? 1 : 0;
+  mysqli_stmt_bind_param($stmt, "ssii", $email, $role, $activated_flag, $id);
+  try {
+    mysqli_stmt_execute($stmt);
+  } catch (mysqli_sql_exception $e) {
+    return 'That email address is already in use';
+  }
+  return '';
+}
+
+/**
  * Returns all users based on whether they are activated
  *
  * @param mysqli $conn The MySQLi database connection object

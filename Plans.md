@@ -1,4 +1,4 @@
-v1.2j: Faith facts on admin dashboard
+v1.2k: CUF release
 
 SJF
 
