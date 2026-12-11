@@ -18,6 +18,7 @@ function startSession(): void {
     return;
   }
   session_name(COOKIE_PREFIX . "session");
+  session_set_cookie_params(array('samesite' => 'Lax'));
   session_start();
 }
 
@@ -26,13 +27,18 @@ function startSession(): void {
 function refreshCookies(): void {
   $expire = time() + inactivityTime(); // refresh cookies
   $secure = isset($_SERVER["HTTPS"]) ? $_SERVER["HTTPS"] !== "off" : false;
-  $path = "/";
-  $domain = "";
-  $http_only = false; // setting to true will break frontend cookie lookup
+  $options = array(
+    "expires" => $expire,
+    "path" => "/",
+    "domain" => "",
+    "secure" => $secure,
+    "httponly" => false, // setting to true will break frontend cookie lookup
+    "samesite" => "Lax",
+  );
 
-  setcookie(session_name(), session_id(), $expire, $path, $domain, $secure, $http_only);
-  setcookie(COOKIE_PREFIX . "email", $_SESSION["user_email"], $expire, $path, $domain, $secure, $http_only);
-  setcookie(COOKIE_PREFIX . "role", $_SESSION["user_role"], $expire, $path, $domain, $secure, $http_only);
+  setcookie(session_name(), session_id(), $options);
+  setcookie(COOKIE_PREFIX . "email", $_SESSION["user_email"], $options);
+  setcookie(COOKIE_PREFIX . "role", $_SESSION["user_role"], $options);
 
   $_SESSION["session_expire"] = $expire;
 }

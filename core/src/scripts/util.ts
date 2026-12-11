@@ -23,6 +23,7 @@ export function until(condition: () => boolean, poll_timer = 300, max_time = 0):
     i++;
     if (i === max_i) {
       reject();
+      return;
     }
     if (condition()) {
       resolve();

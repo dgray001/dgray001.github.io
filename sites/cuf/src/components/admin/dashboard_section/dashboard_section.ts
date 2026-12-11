@@ -45,6 +45,7 @@ import './dashboard_section.scss';
 import '@core/components/search_input/search_input';
 import '../user_management/user_management';
 import '../changelog/changelog';
+import '../page_content/page_content';
 import '../forms/jobs_available_form/jobs_available_form';
 import '../forms/lay_witness_form/lay_witness_form';
 import '../forms/news_form/news_form';
@@ -143,11 +144,14 @@ export class CufDashboardSection extends DwgElement {
 
   protected override async parsedCallback(): Promise<void> {
     this.classList.add('section');
+    this.new_form.addEventListener('submit', (e: SubmitEvent) => {
+      e.preventDefault();
+    });
     this.section_key = this.getAttribute('section') ?? '';
     this.tag_key = this.section_key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     this.json_key = this.section_key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
     this.section_title.innerText = this.sectionTitle();
-    if (['userManagement', 'faithFacts', 'changelog'].includes(this.section_key)) {
+    if (['userManagement', 'faithFacts', 'changelog', 'pageContent'].includes(this.section_key)) {
       this.custom_section = true;
       const customSection = document.createElement(`cuf-${this.tag_key}`);
       this.section_body.replaceChildren(customSection);
@@ -178,6 +182,8 @@ export class CufDashboardSection extends DwgElement {
         return 'User Management';
       case 'changelog':
         return 'Changelog';
+      case 'pageContent':
+        return 'Page Content';
       case 'layWitness':
         return 'Lay Witness';
       case 'positionPapers':
@@ -346,9 +352,9 @@ export class CufDashboardSection extends DwgElement {
         }
       }
     }
-    this.current_data = new_data;
-    const r = await apiPost(`admin_dashboard/${this.json_key}_data`, this.current_data);
+    const r = await apiPost(`admin_dashboard/${this.json_key}_data`, new_data);
     if (r.success) {
+      this.current_data = new_data;
       await this.setCurrentList();
       this.successStatus(`Successfully ${success_message} ${this.sectionTitle().toLowerCase()}`);
       this.toggleNewForm(false);
@@ -361,16 +367,17 @@ export class CufDashboardSection extends DwgElement {
     new_data: DashboardSectionData | undefined;
     data_added?: AdminItemData;
   } {
+    const copy = structuredClone(this.current_data);
     if (
       ['news', 'jobs_available', 'position_papers', 'prayer', 'involvement'].includes(this.json_key)
     ) {
-      return addNewJsonData(this, this.current_data as JsonData<JsonDataContent>, new_data);
+      return addNewJsonData(this, copy as JsonData<JsonDataContent>, new_data);
     } else if (this.json_key === 'lay_witness') {
-      return addNewLayWitnessData(this, this.current_data as LaywitnessData, new_data);
+      return addNewLayWitnessData(this, copy as LaywitnessData, new_data);
     } else if (this.json_key === 'chapters') {
-      return addChaptersData(this.current_data as JsonData<ChapterData>, new_data);
+      return addChaptersData(copy as JsonData<ChapterData>, new_data);
     } else if (this.json_key === 'links') {
-      return addLinksData(this.current_data as LinksData, new_data);
+      return addLinksData(copy as LinksData, new_data);
     }
     console.error('Not implemented');
     return { new_data: this.current_data };

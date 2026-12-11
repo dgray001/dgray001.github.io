@@ -92,7 +92,7 @@ export class CufContentCard extends DwgElement {
 
   private setContent() {
     this.header_text.innerText = this.json_data.header;
-    if (this.json_data.headerlink) {
+    if (this.json_data.headerlink && safeUrl(this.json_data.headerlink)) {
       this.header_text.href = this.json_data.headerlink;
     }
     const contents: JsonDataContent[] = [];

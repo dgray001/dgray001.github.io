@@ -1,0 +1,10 @@
+dwg-page-content {
+  display: block;
+
+  > #spinner {
+    --size: 40px;
+    --width: 8px;
+    --spin-time: 1s;
+    margin: 1em auto 0;
+  }
+}

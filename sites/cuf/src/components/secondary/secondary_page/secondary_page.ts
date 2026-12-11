@@ -24,6 +24,7 @@ import '../../common/form/forms/change_password_form/change_password_form';
 import '@core/components/profile_button/profile_button';
 import '../../common/chapters_list/chapters_list';
 import '@core/components/links_list/links_list';
+import '@core/components/page_content/page_content';
 
 export class CufSecondaryPage extends DwgElement {
   private page_title!: HTMLHeadingElement;
@@ -48,7 +49,7 @@ export class CufSecondaryPage extends DwgElement {
         let scroll_el: HTMLElement | null = null;
         until(
           () => {
-            scroll_el = this.querySelector<HTMLElement>(`#${hash}`);
+            scroll_el = this.querySelector<HTMLElement>(`#${CSS.escape(hash)}`);
             return !!scroll_el;
           },
           40,
@@ -63,9 +64,11 @@ export class CufSecondaryPage extends DwgElement {
           });
         });
       };
-      until(() => this.sidebar.scrollHeight > 0, 40, 200).then(
-        scrollToHash.bind(this),
-        scrollToHash.bind(this)
+      this.pageContentRendered().then(() =>
+        until(() => this.sidebar.scrollHeight > 0, 40, 200).then(
+          scrollToHash.bind(this),
+          scrollToHash.bind(this)
+        )
       );
     }
     if (['position_papers', 'news', 'jobs_available'].includes(this.page)) {
@@ -111,6 +114,16 @@ export class CufSecondaryPage extends DwgElement {
         this.actual_content.appendChild(section);
       }
     }
+  }
+
+  private pageContentRendered(): Promise<void> {
+    const content = this.querySelector('dwg-page-content');
+    if (!content || content.classList.contains('rendered')) {
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      content.addEventListener('page-content-rendered', () => resolve(), { once: true });
+    });
   }
 
   private async setTitle(title: string) {

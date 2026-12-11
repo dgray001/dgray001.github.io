@@ -47,7 +47,16 @@ require_once(__DIR__ . '/../includes/changelog_util.php');
 
 $path = $_SERVER['DOCUMENT_ROOT'] . '/data/position_papers/' . $filename;
 $existed = is_file($path);
-forceFilePutContents($path, $in);
+$err = forceFilePutContents($path, $in);
+
+if ($err) {
+  echo json_encode(array(
+    'success' => false,
+    'error_message' => 'Error attempting to create file: ' . $err,
+  ));
+  exit(1);
+}
+
 logChange($conn, 'position_paper_file', $filename, $existed ? $filename : null, $filename);
 
 echo json_encode(array(

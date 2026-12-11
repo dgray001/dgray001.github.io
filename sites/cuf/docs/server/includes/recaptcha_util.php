@@ -22,14 +22,18 @@ function ensureRecaptchaSessionStarted(): void {
  * TLS verification is left on (do not disable CURLOPT_SSL_VERIFYPEER/HOST).
  */
 function verifyRecaptchaToken($token, $client_ip): bool {
-  if (empty($token)) {
+  if (empty($token) || !is_string($token)) {
     return false;
   }
   global $config_path;
   require_once(__DIR__ . '/config_path.php');
   require_once($config_path . '/recaptcha_key.php');
 
-  $post_data = 'secret=' . $recaptcha_key . '&response=' . $token . '&remoteip=' . $client_ip;
+  $post_data = http_build_query(array(
+    'secret' => $recaptcha_key,
+    'response' => $token,
+    'remoteip' => $client_ip,
+  ));
 
   $ch = curl_init();
   curl_setopt($ch, CURLOPT_URL, 'https://www.google.com/recaptcha/api/siteverify');

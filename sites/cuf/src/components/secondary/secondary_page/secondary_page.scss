@@ -25,13 +25,15 @@ cuf-secondary-page {
         font-size: 2.6em;
       }
 
-      .section-title {
+      .section-title,
+      .section-content h2 {
         color: rgb(70, 70, 140);
         font-size: 1.8em;
         font-weight: 600;
       }
 
-      .section-subtitle {
+      .section-subtitle,
+      .section-content h3 {
         color: rgb(40, 40, 80);
         font-size: 1.4em;
         font-weight: normal;

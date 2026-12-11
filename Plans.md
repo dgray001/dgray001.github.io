@@ -1,7 +1,6 @@
-v1.2n: Clean up code
+v1.2o: Make pages editable
 
-Questions:
- - Should we add chapters to chapters sidebar?
- - How should sidebars handle scrolling? Show all the papers in scroll? Or just some with button?
- - Do you need to be able to add/edit/delete the faith fact categories themselves
- - Which permissions should the employee role have?
+CUF Questions:
+ - Sidebar lists (news and position papers): show the latest 3 with a "show 3 more" button, instead of one long scrolling list? (Default: yes.)
+ - Chapters in the sidebar: show chapters in the sidebar too, or keep them only on the Chapters page? (Default: only on the Chapters page.)
+ - Faith fact categories: do admins need to add, rename, reorder or delete categories, or are the current 7 fixed? Or should we develop a tagging system for faith facts? This can be on hold for a while just food for thought.

@@ -73,14 +73,14 @@ export function editJsonData(
       el.errorStatus('Must have a title for a subheader');
       return { new_data: undefined };
     }
-    edited.titlelink = data.subheader?.titlelink;
     data.subheader = edited as JsonDataSubheader;
   } else if (data_key === 'content-empty') {
-    edited.titlelink = data.content_empty?.titlelink;
     data.content_empty = edited;
   } else {
     const i = parseInt(data_key);
-    edited.titlelink = data.content[i].titlelink;
+    if (el.getJsonKey() === 'position_papers') {
+      edited.titlelink = data.content[i].titlelink;
+    }
     data.content[i] = edited;
   }
   if (el.getJsonKey() === 'position_papers' && !!filename) {

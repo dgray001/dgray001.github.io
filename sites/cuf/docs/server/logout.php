@@ -13,7 +13,7 @@ endSession();
 // only allow same-origin, path-only redirect targets (never a full URL or
 // protocol-relative '//host' path) to prevent this being used as an open redirect
 function isSameOriginPath($target): bool {
-  return is_string($target) && strlen($target) > 1 && $target[0] === '/' && $target[1] !== '/';
+  return is_string($target) && preg_match('#^/[^/\\\\\x00-\x20]#', $target) === 1;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {

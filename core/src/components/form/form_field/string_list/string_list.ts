@@ -21,6 +21,7 @@ export class DwgStringList extends DwgFormField<HTMLDivElement, string[]> {
 
   private addLine(initial: string) {
     const remove = document.createElement('button');
+    remove.type = 'button';
     remove.innerText = 'Remove';
     remove.classList.add('remove');
     const line = document.createElement('input');

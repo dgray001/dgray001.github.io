@@ -5,6 +5,7 @@ require_once(__DIR__ . '/cuf_content_tables.php');
 require_once(__DIR__ . '/cuf_content_import.php');
 require_once(__DIR__ . '/cuf_faith_fact_pdf_rename.php');
 require_once(__DIR__ . '/cuf_faith_fact_add_orphans.php');
+require_once(__DIR__ . '/cuf_page_content_seed.php');
 
 function migrations(): array {
   return array(
@@ -43,6 +44,18 @@ function migrations(): array {
         user_email VARCHAR(320) NOT NULL, action VARCHAR(64) NOT NULL, target VARCHAR(512) NOT NULL,
         old_value TEXT, new_value TEXT, INDEX changed_at_index (changed_at)
       ) DEFAULT CHARSET=utf8mb4',
+    ),
+    '006_page_content' => array(
+      'CREATE TABLE IF NOT EXISTS cuf_pages (
+        page_key VARCHAR(64) PRIMARY KEY, description VARCHAR(512) NOT NULL DEFAULT \'\'
+      ) DEFAULT CHARSET=utf8mb4',
+      'CREATE TABLE IF NOT EXISTS cuf_page_sections (
+        id INT AUTO_INCREMENT PRIMARY KEY, page_key VARCHAR(64) NOT NULL, position INT NOT NULL,
+        kind VARCHAR(16) NOT NULL, level TINYINT NOT NULL, anchor VARCHAR(128) NOT NULL,
+        title VARCHAR(255) NOT NULL, special_key VARCHAR(64), html MEDIUMTEXT,
+        INDEX page_position_index (page_key, position)
+      ) DEFAULT CHARSET=utf8mb4',
+      Closure::fromCallable('seedPageContent'),
     ),
   );
 }

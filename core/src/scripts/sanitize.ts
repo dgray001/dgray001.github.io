@@ -64,6 +64,8 @@ const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   TH: ['colspan', 'rowspan'],
 };
 
+const ALLOWED_CLASSES = new Set(['ff', 'font-blue', 'italics', 'align-right', 'no-list-style']);
+
 const URL_ATTRIBUTES = new Set(['href', 'src']);
 const SAFE_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);
 
@@ -78,11 +80,24 @@ export function safeUrl(value: string): boolean {
   return scheme === undefined || SAFE_SCHEMES.has(scheme.toLowerCase());
 }
 
+function cleanClasses(value: string, to: Element, state: CleanState): void {
+  const classes = value.split(/\s+/).filter(Boolean);
+  const kept = classes.filter((c) => ALLOWED_CLASSES.has(c));
+  if (kept.length) {
+    to.setAttribute('class', kept.join(' '));
+  }
+  if (kept.length !== classes.length) {
+    state.changed = true;
+  }
+}
+
 function cleanAttributes(from: Element, to: Element, state: CleanState): void {
   const allowed = ALLOWED_ATTRIBUTES[from.tagName.toUpperCase()] ?? [];
   for (const attr of from.attributes) {
     const name = attr.name.toLowerCase();
-    if (allowed.includes(name) && (!URL_ATTRIBUTES.has(name) || safeUrl(attr.value))) {
+    if (name === 'class') {
+      cleanClasses(attr.value, to, state);
+    } else if (allowed.includes(name) && (!URL_ATTRIBUTES.has(name) || safeUrl(attr.value))) {
       to.setAttribute(name, attr.value);
     } else {
       state.changed = true;

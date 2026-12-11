@@ -169,6 +169,9 @@ export class CufEditItem extends DwgElement {
 
   private addEventListeners(el: CufDashboardSection, data: AdminFormDataType, tag_key: string) {
     this.addEditForm(el, data, tag_key);
+    this.edit_form.addEventListener('submit', (e: SubmitEvent) => {
+      e.preventDefault();
+    });
     this.toggleEditForm(false);
     this.item_title.addEventListener('click', () => {
       this.toggleBody(!this.body_open);
@@ -183,7 +186,11 @@ export class CufEditItem extends DwgElement {
           question: 'Are you sure you want to delete this?',
         });
         confirm_dialog.addEventListener('confirmed', async () => {
-          const { new_data, data_deleted } = this.addDeleteData(el, el.getCurrentData(), data);
+          const { new_data, data_deleted } = this.addDeleteData(
+            el,
+            structuredClone(el.getCurrentData()),
+            data
+          );
           if (!new_data) {
             return;
           }
@@ -234,7 +241,11 @@ export class CufEditItem extends DwgElement {
             el.getSectionKey() === 'layWitness'
               ? layWitnessFilenameAt(el.getCurrentData() as LaywitnessData, this.data_key)
               : data.titlelink;
-          const { new_data, data_edited } = this.addEditData(el, el.getCurrentData(), form_data);
+          const { new_data, data_edited } = this.addEditData(
+            el,
+            structuredClone(el.getCurrentData()),
+            form_data
+          );
           if (!new_data) {
             return;
           }

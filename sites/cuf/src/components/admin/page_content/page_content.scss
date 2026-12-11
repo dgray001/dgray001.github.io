@@ -1,0 +1,114 @@
+cuf-page-content {
+  > #toolbar {
+    align-items: center;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1em;
+
+    > * {
+      font-size: var(--size-medium);
+      padding: 0.4em;
+    }
+
+    > button {
+      border: 0;
+      margin: 0;
+      width: fit-content;
+    }
+  }
+
+  > #description-wrapper {
+    font-size: var(--size-medium);
+    margin-top: 1.5em;
+
+    > #description {
+      box-sizing: border-box;
+      display: block;
+      font-family: inherit;
+      font-size: inherit;
+      margin-top: 0.4em;
+      width: 100%;
+    }
+
+    > #description-count {
+      font-size: var(--size-small);
+      margin-top: 0.2em;
+      text-align: right;
+
+      &.over {
+        color: red;
+      }
+    }
+  }
+
+  > #section-list {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1em;
+    margin-top: 1.5em;
+
+    .card {
+      background-color: rgb(235, 235, 235);
+      font-size: var(--size-medium);
+      padding: 0.6em;
+
+      > .card-header {
+        align-items: center;
+        display: flex;
+        flex-flow: row wrap;
+        gap: 0.6em;
+
+        > input {
+          flex: 1 1 12em;
+          font-size: inherit;
+          padding: 0.3em;
+        }
+
+        > .badge {
+          font-style: italic;
+        }
+      }
+
+      > .editor {
+        margin-top: 0.8em;
+
+        > textarea {
+          box-sizing: border-box;
+          font-family: monospace;
+          font-size: var(--size-small);
+          width: 100%;
+        }
+
+        > .warning {
+          background-color: rgb(255, 235, 200);
+          margin-top: 0.4em;
+          padding: 0.4em;
+
+          &:empty {
+            display: none;
+          }
+        }
+
+        > .preview {
+          background-color: white;
+          margin-top: 0.8em;
+          padding: 0.6em;
+        }
+      }
+    }
+  }
+
+  > #status-message {
+    font-size: var(--size-medium);
+    margin-top: 0.8em;
+    text-align: center;
+
+    &.error {
+      color: red;
+    }
+
+    &.success {
+      color: green;
+    }
+  }
+}

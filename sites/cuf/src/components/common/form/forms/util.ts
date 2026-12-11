@@ -83,7 +83,7 @@ export function createContactEmail(data: ContactFormData, contact_page = true) {
           <tr bgcolor="#FFFFFF">
             <td width="20">&nbsp;</td>
             <td>
-              <font style="font-family: sans-serif; font-size:12px;">${data.message}</font>
+              <font style="font-family: sans-serif; font-size:12px;">${data.message.replaceAll('\n', '<br />')}</font>
             </td>
           </tr>
           ${membership_html}
