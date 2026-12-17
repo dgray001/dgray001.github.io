@@ -2,6 +2,35 @@ sjf-header {
   --navigation-height: calc(2.2 * var(--size-medium));
 
   display: block;
+  position: relative;
+
+  #actions {
+    align-items: center;
+    display: flex;
+    gap: 1em;
+    position: absolute;
+    white-space: nowrap;
+    right: 1.5em;
+    top: 0.8em;
+    z-index: 2;
+
+    > button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+  }
+
+  > #search-row {
+    display: none;
+    padding: 0.6em 1.5em;
+  }
+
+  &.search-open > #search-row {
+    display: block;
+  }
 
   > #banner {
     align-items: center;
@@ -38,6 +67,15 @@ sjf-header {
     }
   }
 
+  > #search-row > #search-input {
+    border: 1px solid var(--separator-color);
+    border-radius: 6px;
+    font-size: var(--size-medium);
+    max-width: 560px;
+    padding: 0.5em 0.8em;
+    width: 100%;
+  }
+
   > #nav-bar {
     background-color: var(--nav-bar-color);
     display: flex;
@@ -48,5 +86,17 @@ sjf-header {
   > #separator {
     background-color: var(--separator-color);
     height: 4px;
+  }
+}
+
+body.mobile sjf-header {
+  > #banner {
+    flex-wrap: wrap;
+  }
+
+  #actions {
+    flex: 1 0 100%;
+    justify-content: center;
+    position: static;
   }
 }

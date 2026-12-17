@@ -29,6 +29,7 @@ import {
   getListLaywitnessData,
   getListLinksData,
   layWitnessFilename,
+  positionPaperFilenameError,
   tidyLayWitnessFile,
 } from './util';
 import { CufLayWitnessForm, LayWitnessFormData } from '../forms/lay_witness_form/lay_witness_form';
@@ -233,6 +234,18 @@ export class CufDashboardSection extends DwgElement {
         if (file.type !== 'application/pdf' || !file.name) {
           return;
         }
+        if (this.section_key === 'positionPapers') {
+          const links = (this.current_data as JsonData<JsonDataContent>).content.map(
+            (c) => c.titlelink
+          );
+          const filename_error = positionPaperFilenameError(file.name, links);
+          if (filename_error) {
+            this.errorStatus(filename_error);
+            this.file_input.value = '';
+            return;
+          }
+          this.messageStatus('');
+        }
         this.toggleNewForm(true);
         this.new_form_button.classList.remove('hide');
         this.file_input.classList.add('hide');
@@ -303,6 +316,7 @@ export class CufDashboardSection extends DwgElement {
     upload_file = true,
     old_filename?: string
   ) {
+    let already_deleted_note = '';
     if (['layWitness', 'positionPapers'].includes(this.section_key)) {
       let api_suffix = '';
       let filename = '';
@@ -336,12 +350,18 @@ export class CufDashboardSection extends DwgElement {
             return;
           }
         }
-        const r = await apiPost(`admin_dashboard/${this.json_key}_${api_suffix}`, post_data!);
+        const r = await apiPost<{ already_deleted?: boolean }>(
+          `admin_dashboard/${this.json_key}_${api_suffix}`,
+          post_data!
+        );
         if (!r.success) {
           this.errorStatus(
             r.error_message ?? 'An unknown error occurred trying to upload the file'
           );
           return;
+        }
+        if (!upload_file && r.data?.already_deleted) {
+          already_deleted_note = ' (its PDF was already deleted)';
         }
       }
       if (this.section_key === 'layWitness' && upload_file && !!old_filename) {
@@ -356,7 +376,9 @@ export class CufDashboardSection extends DwgElement {
     if (r.success) {
       this.current_data = new_data;
       await this.setCurrentList();
-      this.successStatus(`Successfully ${success_message} ${this.sectionTitle().toLowerCase()}`);
+      this.successStatus(
+        `Successfully ${success_message} ${this.sectionTitle().toLowerCase()}${already_deleted_note}`
+      );
       this.toggleNewForm(false);
     } else {
       this.errorStatus(r.error_message ?? 'An unknown error has occurrred');

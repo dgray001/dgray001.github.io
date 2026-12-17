@@ -47,11 +47,19 @@ sjf-footer {
       }
     }
 
+    #sister,
+    #motto {
+      display: none;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
     > #recaptcha-notice {
       font-size: 0.6rem;
       text-align: center;
       width: 90%;
-      margin: 0 auto;
+      margin: 1.5rem auto 0;
     }
 
     > #copyright {

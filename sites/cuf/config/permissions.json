@@ -13,5 +13,5 @@
   "news": ["admin_assistant", "employee"],
   "faithFacts": ["admin_assistant", "employee"],
   "positionPapers": ["admin_assistant", "employee"],
-  "downloadFaithFacts": ["employee", "member"]
+  "downloadFaithFacts": ["admin_assistant", "employee", "member"]
 }

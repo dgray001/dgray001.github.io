@@ -60,6 +60,40 @@ sjf-navigation-pane {
       }
     }
 
+    .dropdown {
+      position: relative;
+
+      > .dropdown-menu {
+        background-color: var(--nav-bar-color);
+        box-shadow: 0 4px 10px var(--card-box-shadow-color);
+        display: none;
+        left: 0;
+        min-width: 100%;
+        position: absolute;
+        top: 100%;
+        z-index: 20;
+
+        .button {
+          --button-width: auto;
+          flex: none;
+          max-width: none;
+          padding: 0 1em;
+          text-align: left;
+          white-space: nowrap;
+          width: auto;
+        }
+      }
+
+      &:hover > .dropdown-menu,
+      &:focus-within > .dropdown-menu {
+        display: block;
+      }
+
+      &.contains-current > .group-label {
+        background-color: var(--nav-current-color);
+      }
+    }
+
     > #hamburger {
       background: none;
       border: none;
@@ -132,6 +166,19 @@ body.mobile {
           gap: calc(0.2 * var(--navigation-height));
           margin-top: calc(3 * var(--size-title));
           width: 100%;
+
+          .dropdown > .dropdown-menu {
+            background: none;
+            box-shadow: none;
+            display: block;
+            position: static;
+
+            .button {
+              --button-width: calc(0.6 * var(--sidebar-width));
+              margin-left: calc(0.2 * var(--sidebar-width));
+              margin-top: calc(0.2 * var(--navigation-height));
+            }
+          }
 
           .button {
             --button-width: calc(0.7 * var(--sidebar-width));

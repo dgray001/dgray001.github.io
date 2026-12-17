@@ -21,7 +21,7 @@ export function pageToName(page: string): string {
     case 'information_services':
       return 'Information Services';
     case 'involvement':
-      return 'Revolution';
+      return 'Live Your Faith';
     case 'jobs_available':
       return 'Jobs Available';
     case 'lay_witness':

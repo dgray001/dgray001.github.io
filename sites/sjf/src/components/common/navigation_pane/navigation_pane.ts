@@ -2,22 +2,11 @@ import { getPage, internalHref } from '@core/scripts/url';
 import { trim } from '@core/scripts/util';
 import { DwgElement } from '@core/components/dwg_element';
 import { navLabel } from '../util';
+import { NavGroup, NavItem, NavLink, currentDesign } from '../../../designs/designs';
 
 import html from './navigation_pane.html';
 
 import './navigation_pane.scss';
-
-const default_links = [
-  'about',
-  'christifidelis',
-  'articles_opinions',
-  'priests',
-  'parishes',
-  'news',
-  'contact',
-  'donate',
-  'login',
-];
 
 export class SjfNavigationPane extends DwgElement {
   private button_wrapper!: HTMLDivElement;
@@ -41,8 +30,13 @@ export class SjfNavigationPane extends DwgElement {
   }
 
   protected override parsedCallback(): void {
-    const links: string[] = JSON.parse(this.getAttribute('links') ?? 'null') ?? default_links;
+    const links: NavItem[] = [
+      ...(JSON.parse(this.getAttribute('links') ?? 'null') ?? currentDesign().nav),
+    ];
     this.use_hamburger = document.body.classList.contains('mobile');
+    if (this.use_hamburger && !links.includes('login')) {
+      links.push('login');
+    }
     if (this.use_hamburger) {
       this.hamburger.addEventListener('click', () => {
         if (Date.now() - this.last_clicked < 200) {
@@ -59,7 +53,11 @@ export class SjfNavigationPane extends DwgElement {
     }
     const curr_path = trim(getPage(), '/');
     for (const link of links) {
-      this.createButton(link, curr_path);
+      if (typeof link === 'string') {
+        this.createButton(link, curr_path);
+      } else {
+        this.createGroup(link, curr_path);
+      }
     }
   }
 
@@ -73,18 +71,47 @@ export class SjfNavigationPane extends DwgElement {
     }
   }
 
-  private createButton(link: string, curr_path: string): HTMLElement {
-    const append_parent = this.use_hamburger ? this.hamburger_button_wrapper : this.button_wrapper;
-    const [label, sublabel] = navLabel(link);
-    const link_el = link !== curr_path;
+  private createGroup(group: NavGroup, curr_path: string): void {
+    const parent = this.use_hamburger ? this.hamburger_button_wrapper : this.button_wrapper;
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('dropdown');
+    wrapper.classList.toggle(
+      'contains-current',
+      group.links.some((l) => (typeof l === 'string' ? l : l.path.split('#')[0]) === curr_path)
+    );
+    const label = document.createElement('div');
+    label.classList.add('button', 'group-label');
+    label.setAttribute('tabindex', '2');
+    label.textContent = `${group.label} ▾`;
+    const menu = document.createElement('div');
+    menu.classList.add('dropdown-menu');
+    wrapper.append(label, menu);
+    parent.appendChild(wrapper);
+    for (const link of group.links) {
+      this.createButton(link, curr_path, menu);
+    }
+  }
+
+  private createButton(
+    nav_link: NavLink,
+    curr_path: string,
+    append_parent: HTMLElement = this.use_hamburger
+      ? this.hamburger_button_wrapper
+      : this.button_wrapper
+  ): HTMLElement {
+    const link = typeof nav_link === 'string' ? nav_link : nav_link.path;
+    const path = link === 'home' ? '' : link.split('#')[0];
+    const [label, sublabel] = typeof nav_link === 'string' ? navLabel(link) : [nav_link.label, ''];
+    const link_el = path !== curr_path || link.includes('#');
     const button = link_el ? document.createElement('a') : document.createElement('div');
     if (link_el) {
-      (button as HTMLAnchorElement).href = internalHref(link);
+      (button as HTMLAnchorElement).href = internalHref(link === 'home' ? '' : link);
       button.draggable = false;
     } else {
       button.classList.add('a');
     }
     button.classList.add('button');
+    button.classList.toggle('donate', link === 'donate');
     button.setAttribute('tabindex', this.use_hamburger ? '-1' : '2');
     const label_wrapper = document.createElement('span');
     label_wrapper.textContent = label;
@@ -97,7 +124,7 @@ export class SjfNavigationPane extends DwgElement {
       button.appendChild(sublabel_wrapper);
     }
     append_parent.appendChild(button);
-    if (link === curr_path) {
+    if (path === curr_path && !link.includes('#')) {
       button.classList.add('current-el');
     }
     if (!link_el) {

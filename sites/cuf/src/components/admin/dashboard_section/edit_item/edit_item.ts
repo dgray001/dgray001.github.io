@@ -24,6 +24,7 @@ import {
   editLayWitnessData,
   editLinksData,
   layWitnessFilenameAt,
+  positionPaperFilenameError,
 } from '../util';
 import { LayWitnessFormData } from '../../forms/lay_witness_form/lay_witness_form';
 import { ChapterData } from '../../../common/chapters_list/chapters_list';
@@ -273,6 +274,22 @@ export class CufEditItem extends DwgElement {
       this.file_input.id = 'file-input';
       this.file_input.setAttribute('type', 'file');
       this.file_input.setAttribute('accept', 'application/pdf');
+      if (el.getSectionKey() === 'positionPapers') {
+        this.file_input.addEventListener('change', () => {
+          const file = this.getFile();
+          if (!file) {
+            return;
+          }
+          const links = (el.getCurrentData() as JsonData<JsonDataContent>).content.map(
+            (c) => c.titlelink
+          );
+          const filename_error = positionPaperFilenameError(file.name, links, data.titlelink);
+          if (filename_error) {
+            this.errorStatus(filename_error);
+            this.file_input.value = '';
+          }
+        });
+      }
       this.edit_form.appendChild(this.file_input);
     }
     this.edit_form.appendChild(this.edit_form_el);

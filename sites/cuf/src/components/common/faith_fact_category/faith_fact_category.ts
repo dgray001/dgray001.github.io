@@ -39,7 +39,10 @@ export class CufFaithFactCategory extends DwgElement {
     if (!this.json_data) {
       this.json_data = await fetchContent<FaithFactCategoryData>('faith_facts', category_name);
     }
-    for (const faith_fact of this.json_data.faith_facts) {
+    if (!this.json_data.faith_facts) {
+      this.faith_fact_list.innerText = 'Unable to load this category. Please try again later.';
+    }
+    for (const faith_fact of this.json_data.faith_facts ?? []) {
       const faith_fact_el = document.createElement('cuf-faith-fact');
       faith_fact_el.classList.add('faith-fact');
       faith_fact_el.setFaithFact(faith_fact, category_name);

@@ -25,6 +25,22 @@ export function layWitnessFilenameAt(data: LaywitnessData, data_key: string): st
   return layWitnessFilename(data.volumes[i].number, data.volumes[i].issues[j]);
 }
 
+export function positionPaperFilenameError(
+  filename: string,
+  existing_links: (string | undefined)[],
+  own_link?: string
+): string {
+  const bad_characters = [...new Set(filename.replace(/[A-Za-z0-9 ._(),-]/g, ''))];
+  if (bad_characters.length) {
+    return `The file name "${filename}" has characters that are not allowed (${bad_characters.join(' ')}). Rename the file using only letters, numbers, spaces and . _ - ( ) , then choose it again.`;
+  }
+  const link = `/data/position_papers/${filename}`;
+  if (link !== own_link && existing_links.includes(link)) {
+    return `A position paper file named "${filename}" already exists. Rename the file, or edit the existing entry to replace its file.`;
+  }
+  return '';
+}
+
 export async function tidyLayWitnessFile(
   from: string,
   to: string,
@@ -114,11 +130,27 @@ export function deleteJsonData(
   return { new_data: data, data_deleted: deleted };
 }
 
+function applyKeptNumber(
+  issue: LaywitnessIssueData,
+  added: LayWitnessFormData,
+  kept_number: number | undefined
+): void {
+  if (!kept_number) {
+    return;
+  }
+  if (added.addendum) {
+    issue.addendum = kept_number;
+  } else if (added.insert) {
+    issue.insert = kept_number;
+  }
+}
+
 /** Adds new laywitness data to existing data */
 export function addNewLayWitnessData(
   el: CufDashboardSection,
   data: LaywitnessData,
-  added: LayWitnessFormData
+  added: LayWitnessFormData,
+  kept_number?: number
 ): { new_data: LaywitnessData | undefined; data_added?: LaywitnessIssueData } {
   for (const volume of data.volumes) {
     if (volume.number === added.volume) {
@@ -159,6 +191,7 @@ export function addNewLayWitnessData(
           new_issue.insert = 1;
         }
       }
+      applyKeptNumber(new_issue, added, kept_number);
       volume.issues.push(new_issue);
       volume.issues.sort((a, b) => {
         if (a.number !== b.number) {
@@ -188,6 +221,7 @@ export function addNewLayWitnessData(
   } else if (added.insert) {
     new_issue.insert = 1;
   }
+  applyKeptNumber(new_issue, added, kept_number);
   const new_volume: LaywitnessVolumeData = {
     number: added.volume,
     year: added.volume + 2022 - 40,
@@ -205,11 +239,19 @@ export function editLayWitnessData(
   edited: LayWitnessFormData,
   data_key: string
 ): { new_data: LaywitnessData | undefined; data_edited?: LaywitnessIssueData } {
+  const [i, j] = data_key.split('-').map((k) => parseInt(k));
+  const original = data.volumes[i].issues[j];
+  const same_slot =
+    data.volumes[i].number === edited.volume &&
+    original.number === edited.issue &&
+    !!original.insert === edited.insert &&
+    !!original.addendum === edited.addendum;
   const { new_data } = deleteLayWitnessData(el, structuredClone(data), edited, data_key);
   if (!new_data) {
     return { new_data: undefined };
   }
-  const add_data = addNewLayWitnessData(el, new_data, edited);
+  const kept_number = same_slot ? (original.insert ?? original.addendum) : undefined;
+  const add_data = addNewLayWitnessData(el, new_data, edited, kept_number);
   return { new_data: add_data.new_data, data_edited: add_data.data_added };
 }
 

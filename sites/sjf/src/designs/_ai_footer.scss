@@ -1,0 +1,76 @@
+body[data-design='ai'] sjf-footer {
+  > #margin {
+    display: none;
+  }
+
+  > #content-container {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+    padding: 0 max(32px, calc((100% - 1160px) / 2));
+
+    > #element-container {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 12px;
+      gap: 12px 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex: 1 0 100%;
+      max-width: none;
+      padding: 24px 0;
+      text-align: left;
+      width: auto;
+
+      #address-and-contact,
+      #site-map,
+      .element-group {
+        display: contents;
+      }
+
+      #title,
+      #address1,
+      #address2,
+      #fax {
+        display: none;
+      }
+
+      .element {
+        margin: 0;
+      }
+
+      #phone,
+      #email {
+        order: 3;
+      }
+
+      #sister {
+        display: block;
+        margin: 0;
+        order: 2;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+
+    > #recaptcha-notice,
+    > #copyright,
+    > #motto {
+      color: #9a8d7d;
+      display: block;
+      font-size: 10px;
+      margin: 0;
+      padding: 12px 0;
+      text-align: left;
+      width: auto;
+    }
+
+    > #motto {
+      font-style: italic;
+      margin-left: auto;
+    }
+  }
+}

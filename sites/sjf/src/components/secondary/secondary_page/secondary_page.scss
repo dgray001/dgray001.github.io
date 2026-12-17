@@ -10,6 +10,10 @@ sjf-secondary-page {
     text-justify: inter-word;
     width: 90%;
 
+    > #page-kicker {
+      display: none;
+    }
+
     > #page-title {
       color: var(--name-color);
       font-size: 2.2em;

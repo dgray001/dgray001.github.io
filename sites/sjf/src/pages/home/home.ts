@@ -1,16 +1,16 @@
-import { fetchJson } from '@core/data/data_control';
+// styles
+import '../../styles.scss';
+import './home.scss';
 
-const heading = document.createElement('h1');
-heading.textContent = 'SJF dev';
-document.body.appendChild(heading);
+// html
+import html from './home.html';
 
-// named, admin-editable content area; id must match the admin dashboard's page content editor
-const home_content = document.createElement('div');
-home_content.id = 'home-content';
-document.body.appendChild(home_content);
+// dependencies
+import '../../components/common/header/header';
+import '../../components/common/footer/footer';
 
-fetchJson<Record<string, string>>('page_content/page_content.json').then((page_content) => {
-  home_content.innerHTML = page_content['home-content'] ?? '';
-});
-
-export {};
+// initialize
+import { initializePage } from '@core/scripts/page_init';
+import { initializeDesign } from '../../designs/initialize_design';
+initializePage(html);
+initializeDesign();

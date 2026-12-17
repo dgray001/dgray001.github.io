@@ -1,0 +1,142 @@
+@use './mixins' as *;
+
+body[data-design='ai'] {
+  --page-background-color: #fbf5e9;
+  --name-color: #4e3524;
+  --mission-color: #8a6a1f;
+  --nav-bar-color: #fff;
+  --nav-text-color: #3b3128;
+  --nav-hover-color: #efe3cb;
+  --nav-current-color: transparent;
+  --separator-color: #efe3cb;
+  --link-text-color: #8a6a1f;
+  --link-text-color-visited: #8a6a1f;
+  --link-text-color-hover: #b8912f;
+  font-family: Arial, Helvetica, sans-serif;
+
+  @include compact-nav;
+  @include current-underline(#b8912f);
+  @include donate-pill(#b8912f, #fff);
+  @include footer-colors(#38251a, #d8cfc2, #b8912f);
+
+  sjf-header {
+    --gutter: max(32px, calc((100% - 1160px) / 2));
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    > #banner {
+      background: #fff;
+      gap: 14px;
+      justify-content: flex-start;
+      padding: 14px var(--gutter) 10px;
+      text-align: left;
+
+      #logo {
+        height: 52px;
+      }
+
+      #banner-text > #name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 22px;
+      }
+
+      #banner-text > #mission {
+        color: #8a6a1f;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-top: 2px;
+        text-transform: uppercase;
+      }
+
+      #actions {
+        color: #8a6a1f;
+        font-size: 12px;
+        margin-left: auto;
+        position: static;
+
+        a {
+          color: #4e3524;
+          text-decoration: none;
+        }
+      }
+    }
+
+    > #nav-bar {
+      background: var(--nav-bar-color);
+      border-bottom: 1px solid var(--separator-color);
+      border-top: 1px solid var(--separator-color);
+      justify-content: flex-start;
+      padding: 0 var(--gutter);
+
+      sjf-navigation-pane,
+      #button-wrapper {
+        width: 100%;
+      }
+
+      .button {
+        font-size: 13px;
+      }
+
+      .sublabel {
+        display: none;
+      }
+
+      .button.donate {
+        margin-left: auto;
+      }
+    }
+
+    > #separator {
+      display: none;
+    }
+  }
+
+  &.mobile sjf-header > #banner #actions {
+    flex: 0 0 auto;
+
+    a.login {
+      display: none;
+    }
+  }
+
+  sjf-secondary-page > #page-content {
+    --gutter: max(32px, calc((100% - 1160px) / 2));
+    max-width: 1160px;
+    padding: 56px 32px 72px;
+    text-align: left;
+    width: 100%;
+
+    > #page-kicker {
+      color: #8a6a1f;
+      display: block;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    > #page-title {
+      color: #4e3524;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: normal;
+      margin: 14px 0 18px;
+      max-width: 760px;
+    }
+  }
+}
+
+body[data-design='ai'] {
+  sjf-secondary-page > #page-content > #page-kicker,
+  #home-content > .kicker {
+    display: none;
+  }
+
+  sjf-header > #banner #banner-text > #mission {
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

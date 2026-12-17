@@ -1,0 +1,41 @@
+@mixin compact-nav {
+  sjf-navigation-pane #button-wrapper .button {
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: 0;
+    padding: 0 1em;
+    width: auto;
+  }
+}
+
+@mixin current-underline($color) {
+  sjf-navigation-pane #button-wrapper .button.current-el {
+    background: none;
+    border-bottom: 3px solid $color;
+    box-sizing: border-box;
+  }
+}
+
+@mixin donate-pill($background, $color) {
+  sjf-navigation-pane #button-wrapper .button.donate,
+  sjf-header #actions .donate {
+    background: $background;
+    border-radius: 999px;
+    color: $color;
+    padding: 0 1.4em;
+    text-decoration: none;
+  }
+}
+
+@mixin footer-colors($background, $text, $link) {
+  --footer-color: #{$background};
+
+  sjf-footer > #content-container {
+    color: $text;
+
+    a,
+    a:visited {
+      color: $link;
+    }
+  }
+}

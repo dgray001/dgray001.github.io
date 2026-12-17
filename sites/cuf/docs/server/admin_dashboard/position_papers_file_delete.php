@@ -35,7 +35,16 @@ if (!str_starts_with($filename, '/data/position_papers/') || !isSafePdfPath($fil
   exit(1);
 }
 
-$err = deleteFile($_SERVER['DOCUMENT_ROOT'] . $filename);
+$path = $_SERVER['DOCUMENT_ROOT'] . $filename;
+if (!is_file($path)) {
+  echo json_encode(array(
+    'success' => true,
+    'data' => array('already_deleted' => true),
+  ));
+  exit();
+}
+
+$err = deleteFile($path);
 
 if ($err) {
   echo json_encode(array(
