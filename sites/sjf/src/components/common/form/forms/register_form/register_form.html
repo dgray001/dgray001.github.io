@@ -1,0 +1,64 @@
+<dwg-form-section-name id="section-name" class="show"></dwg-form-section-name>
+
+<dwg-form-section-address id="section-address" class="show"></dwg-form-section-address>
+
+<dwg-input-text
+  id="register-email"
+  class="show"
+  flex_option="3"
+  validators='["required", "email"]'
+  label="Email Address"
+  autocomplete="email"
+></dwg-input-text>
+
+<dwg-input-text
+  id="register-phone"
+  class="show"
+  flex_option="3"
+  validators='["required"]'
+  label="Phone Number"
+  autocomplete="tel"
+></dwg-input-text>
+
+<div id="mailing-notice" class="show">
+  By creating an account you will be placed on our mailing list to receive Christifidelis. We never
+  sell names and do not send letters of solicitation.
+</div>
+
+<button id="form-button-details" class="form-submit-button show" type="button" tabindex="1">
+  Create Account
+</button>
+<div id="status-message-details" class="form-status-message show"></div>
+
+<dwg-input-text
+  id="code-field"
+  flex_option="3"
+  label="Single-Use Verification Code (sent to your email)"
+  autocomplete="one-time-code"
+></dwg-input-text>
+
+<button id="form-button-code" class="form-submit-button" type="button" tabindex="1">
+  Verify Email
+</button>
+<div id="status-message-code" class="form-status-message"></div>
+
+<dwg-input-text
+  id="password-field1"
+  flex_option="3"
+  label="Set Password"
+  datatype="password"
+  autocomplete="new-password"
+></dwg-input-text>
+
+<dwg-input-text
+  id="password-field2"
+  flex_option="3"
+  label="Confirm Password"
+  datatype="password"
+  autocomplete="new-password"
+></dwg-input-text>
+
+<button id="form-button-password" class="form-submit-button" type="button" tabindex="1">
+  Set Password
+</button>
+<div id="status-message-password" class="form-status-message"></div>

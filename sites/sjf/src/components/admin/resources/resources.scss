@@ -1,0 +1,65 @@
+sjf-resources {
+  > #toolbar {
+    display: flex;
+    gap: 1em;
+
+    > * {
+      font-size: var(--size-medium);
+      padding: 0.4em;
+    }
+  }
+
+  > #form-wrapper {
+    display: flex;
+    flex-flow: column nowrap;
+    font-size: var(--size-medium);
+    gap: 0.5em;
+    margin-top: 2em;
+
+    &:not(.show) {
+      display: none;
+    }
+
+    > input[type='text'],
+    > textarea {
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: inherit;
+      width: 100%;
+    }
+
+    > #form-buttons {
+      display: flex;
+      gap: 1em;
+      margin-top: 0.5em;
+    }
+  }
+
+  > #status-message {
+    font-size: var(--size-medium);
+    margin-top: 0.8em;
+    text-align: center;
+
+    &.error {
+      color: red;
+    }
+
+    &.success {
+      color: green;
+    }
+  }
+
+  > #resource-list > .resource {
+    align-items: center;
+    background-color: rgb(230, 230, 230);
+    display: flex;
+    font-size: var(--size-medium);
+    gap: 0.5em;
+    margin-top: 0.6em;
+    padding: 0.3em 0.6em;
+
+    > .label {
+      flex: 1 1 auto;
+    }
+  }
+}

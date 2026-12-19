@@ -1,0 +1,15 @@
+sjf-register-form {
+  display: block;
+  margin: 2em 0;
+  max-width: 870px;
+
+  > *:not(.show) {
+    display: none !important;
+  }
+
+  > #mailing-notice {
+    font-size: var(--size-small);
+    margin: 1em 0;
+    text-align: center;
+  }
+}

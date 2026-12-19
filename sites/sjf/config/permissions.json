@@ -1,3 +1,8 @@
 {
-  "viewAdminDashboard": ["employee"]
+  "userManagement": ["admin_assistant"],
+  "resources": ["admin_assistant", "employee"],
+  "changelog": ["admin_assistant"],
+  "pageContent": ["admin_assistant", "employee"],
+  "sendEmail": [],
+  "viewAdminDashboard": ["admin_assistant", "employee"]
 }

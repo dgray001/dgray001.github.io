@@ -1,0 +1,21 @@
+<div id="toolbar">
+  <select id="section-select"></select>
+  <button id="new-button">New Resource</button>
+</div>
+
+<div id="form-wrapper">
+  <label for="resource-title">Title (optional)</label>
+  <input id="resource-title" type="text" />
+  <label for="resource-summary">Summary (optional, HTML allowed)</label>
+  <textarea id="resource-summary" rows="8"></textarea>
+  <label for="resource-file">File (PDF, MP4 or WebM, optional; replaces the current file)</label>
+  <input id="resource-file" type="file" accept="application/pdf,video/mp4,video/webm" />
+  <div id="form-buttons">
+    <button id="save-button">Save</button>
+    <button id="cancel-button">Cancel</button>
+  </div>
+</div>
+
+<div id="status-message"></div>
+
+<div id="resource-list"></div>

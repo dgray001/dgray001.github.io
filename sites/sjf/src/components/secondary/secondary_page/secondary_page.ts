@@ -2,6 +2,7 @@ import { DwgElement } from '@core/components/dwg_element';
 import { getPage, getUrlParam } from '@core/scripts/url';
 import { scrollToElement, trim, until } from '@core/scripts/util';
 import { pageToName } from '../../common/util';
+import { resource_sections } from '@site/config/resources';
 
 import html from './secondary_page.html';
 
@@ -10,6 +11,10 @@ import '../../common/header/header';
 import '../../common/footer/footer';
 import '../../common/form/forms/login_form/login_form';
 import '../../common/form/forms/reset_password_form/reset_password_form';
+import '../../common/form/forms/register_form/register_form';
+import '../../common/form/forms/contact_form/contact_form';
+import '@core/components/page_content/page_content';
+import '../../common/resource_list/resource_list';
 import '../../common/form/forms/change_password_form/change_password_form';
 import '@core/components/profile_info/profile_info';
 
@@ -26,6 +31,13 @@ export class SjfSecondaryPage extends DwgElement {
     this.configureElements('header', 'page_kicker', 'page_title', 'actual_content', 'footer');
   }
 
+  private appendPageContent(): HTMLElement {
+    const content = document.createElement('dwg-page-content');
+    content.setAttribute('page-key', this.page);
+    this.actual_content.appendChild(content);
+    return content;
+  }
+
   protected override parsedCallback(): void {
     this.page = trim(getPage(), '/');
     const title = pageToName(this.page);
@@ -36,6 +48,13 @@ export class SjfSecondaryPage extends DwgElement {
       case 'login':
         this.actual_content.appendChild(document.createElement('sjf-login-form'));
         break;
+      case 'contact':
+        this.appendPageContent().id = 'contact-policy';
+        this.actual_content.appendChild(document.createElement('sjf-contact-form'));
+        break;
+      case 'register':
+        this.actual_content.appendChild(document.createElement('sjf-register-form'));
+        break;
       case 'login/reset_password':
         this.actual_content.appendChild(document.createElement('sjf-reset-password-form'));
         break;
@@ -44,7 +63,13 @@ export class SjfSecondaryPage extends DwgElement {
         this.actual_content.appendChild(document.createElement('sjf-change-password-form'));
         break;
       default:
-        this.actual_content.innerText = `${title} page content`;
+        this.appendPageContent();
+        if (resource_sections.includes(this.page)) {
+          const list = document.createElement('sjf-resource-list');
+          list.setAttribute('section', this.page);
+          list.setAttribute('page', this.page);
+          this.actual_content.appendChild(list);
+        }
         break;
     }
 

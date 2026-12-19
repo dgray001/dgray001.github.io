@@ -42,6 +42,7 @@ export class SjfLoginForm extends DwgForm<LoginFormData> {
   protected override async _parsedCallback(): Promise<void> {
     const reset_password_link =
       this.password_field.querySelector<HTMLAnchorElement>('#reset-password-link');
+    this.querySelector<HTMLAnchorElement>('#register-link')!.href = internalHref('register');
     if (reset_password_link) {
       reset_password_link.href = internalHref('login/reset_password');
     }

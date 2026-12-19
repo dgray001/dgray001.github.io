@@ -13,8 +13,6 @@ Testing:
  - event listeners can become corrupt; so may need to refresh page
 
 Staging:
- - Bluehost (and hostgator) have a bug where if you can't have a php file (or folder?) name 'contact'
-    => So when deploying to staging, rename contact.php to con_tac.php
  - Also need to make sure DEV = false and STAGING = true in /scripts/util.js
  - Also need to update /server/includes/config_path.php
 

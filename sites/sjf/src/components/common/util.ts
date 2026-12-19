@@ -10,9 +10,17 @@ export function pageToName(page: string): string {
     case 'articles_opinions':
       return 'Articles, Opinions';
     case 'priests':
-      return 'Priests';
+      return 'For Priests';
     case 'parishes':
-      return 'Parishes and Churches';
+      return 'For Parishes';
+    case 'faithful':
+      return 'For the Faithful';
+    case 'religious':
+      return 'For Religious';
+    case 'position_papers':
+      return 'Position Papers';
+    case 'videos':
+      return 'Videos';
     case 'news':
       return 'News';
     case 'contact':
@@ -25,6 +33,8 @@ export function pageToName(page: string): string {
       return 'Reset Password';
     case 'profile':
       return 'Profile';
+    case 'register':
+      return 'Create Account';
     default:
       console.error(`Uknown page: ${page}`);
       return '';
@@ -57,8 +67,6 @@ export function navLabel(page: string): [string, string] {
       return ['Christifidelis', 'Newsletter'];
     case 'articles_opinions':
       return ['Articles, Opinions', 'and References'];
-    case 'parishes':
-      return ['Parishes', 'and Churches'];
     default:
       return [pageToName(page), ''];
   }

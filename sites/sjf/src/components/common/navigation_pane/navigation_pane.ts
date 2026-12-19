@@ -1,7 +1,7 @@
 import { getPage, internalHref } from '@core/scripts/url';
 import { trim } from '@core/scripts/util';
 import { DwgElement } from '@core/components/dwg_element';
-import { navLabel } from '../util';
+import { navLabel, pageToName } from '../util';
 import { NavGroup, NavItem, NavLink, currentDesign } from '../../../designs/designs';
 
 import html from './navigation_pane.html';
@@ -82,7 +82,10 @@ export class SjfNavigationPane extends DwgElement {
     const label = document.createElement('div');
     label.classList.add('button', 'group-label');
     label.setAttribute('tabindex', '2');
-    label.textContent = `${group.label} ▾`;
+    const label_text = document.createElement('span');
+    label_text.classList.add('label');
+    label_text.textContent = `${group.label} ▾`;
+    label.appendChild(label_text);
     const menu = document.createElement('div');
     menu.classList.add('dropdown-menu');
     wrapper.append(label, menu);
@@ -101,7 +104,13 @@ export class SjfNavigationPane extends DwgElement {
   ): HTMLElement {
     const link = typeof nav_link === 'string' ? nav_link : nav_link.path;
     const path = link === 'home' ? '' : link.split('#')[0];
-    const [label, sublabel] = typeof nav_link === 'string' ? navLabel(link) : [nav_link.label, ''];
+    const in_menu = append_parent.classList.contains('dropdown-menu');
+    const [label, sublabel] =
+      typeof nav_link !== 'string'
+        ? [nav_link.label, '']
+        : in_menu
+          ? [pageToName(link), '']
+          : navLabel(link);
     const link_el = path !== curr_path || link.includes('#');
     const button = link_el ? document.createElement('a') : document.createElement('div');
     if (link_el) {

@@ -1,0 +1,51 @@
+sjf-account-menu {
+  display: inline-block;
+  position: relative;
+
+  > #toggle {
+    background: none;
+    border: none;
+    color: #4e3524;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    padding: 0;
+  }
+
+  > #menu {
+    background: #fff;
+    border: 1px solid #efe3cb;
+    box-shadow: 0 4px 10px var(--card-box-shadow-color);
+    display: none;
+    flex-flow: column nowrap;
+    min-width: 200px;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 60;
+
+    > #email {
+      border-bottom: 1px solid #efe3cb;
+      color: #8a6a1f;
+      padding: 0.8em 1em;
+    }
+
+    > a {
+      color: #4e3524;
+      padding: 0.8em 1em;
+      text-decoration: none;
+
+      &:hover {
+        background: var(--nav-hover-color);
+      }
+    }
+  }
+
+  &.open > #menu {
+    display: flex;
+  }
+
+  &:not(.can-admin) > #link-admin {
+    display: none;
+  }
+}

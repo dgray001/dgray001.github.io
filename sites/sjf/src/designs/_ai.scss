@@ -30,16 +30,16 @@ body[data-design='ai'] {
       background: #fff;
       gap: 14px;
       justify-content: flex-start;
-      padding: 14px var(--gutter) 10px;
+      padding: 8px var(--gutter) 6px;
       text-align: left;
 
-      #logo {
-        height: 52px;
+      #logo-link > #logo {
+        height: 46px;
       }
 
       #banner-text > #name {
         font-family: 'Times New Roman', Times, serif;
-        font-size: 22px;
+        font-size: 20px;
       }
 
       #banner-text > #mission {
@@ -83,6 +83,11 @@ body[data-design='ai'] {
         display: none;
       }
 
+      .button:has(> .sublabel) {
+        display: block;
+        line-height: var(--navigation-height);
+      }
+
       .button.donate {
         margin-left: auto;
       }
@@ -96,8 +101,31 @@ body[data-design='ai'] {
   &.mobile sjf-header > #banner #actions {
     flex: 0 0 auto;
 
-    a.login {
+    a.login,
+    a.register {
       display: none;
+    }
+  }
+
+  &.home sjf-header {
+    position: relative;
+
+    > #banner {
+      gap: 22px;
+      padding: 26px var(--gutter) 20px;
+
+      #logo-link > #logo {
+        height: 104px;
+      }
+
+      #banner-text > #name {
+        font-size: 38px;
+      }
+
+      #banner-text > #mission {
+        font-size: 12px;
+        margin-top: 6px;
+      }
     }
   }
 

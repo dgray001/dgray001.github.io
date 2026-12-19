@@ -77,7 +77,7 @@ export class CufContactForm extends DwgForm<ContactFormData> {
       recaptchaCallback(
         async () => {
           const post_data = createContactEmail(this.getData(), true);
-          const res = await apiPost(STAGING ? 'con_tac' : 'contact', post_data);
+          const res = await apiPost('contact', post_data);
           if (res.success) {
             this.successStatus(this.contact_form_status_message, 'Message sent!');
             this.successStatus(

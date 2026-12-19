@@ -1,0 +1,21 @@
+sjf-resource-list {
+  display: block;
+
+  > #resource-items > .resource {
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 1em 0;
+
+    > .resource-title {
+      margin: 0 0 0.4em;
+    }
+
+    > .resource-file {
+      margin-top: 0.8em;
+
+      > video {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  }
+}

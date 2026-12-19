@@ -1,4 +1,5 @@
 import { DwgElement } from '@core/components/dwg_element';
+import { loggedInSync } from '@core/scripts/session';
 import { internalHref } from '@core/scripts/url';
 import { titleText, missionText } from '../util';
 import { HeaderAction, currentDesign } from '../../../designs/designs';
@@ -6,6 +7,7 @@ import { HeaderAction, currentDesign } from '../../../designs/designs';
 import html from './header.html';
 
 import '../navigation_pane/navigation_pane';
+import '../account_menu/account_menu';
 import './header.scss';
 
 const search_icon =
@@ -34,7 +36,14 @@ export class SjfHeader extends DwgElement {
     this.name_el.innerText = titleText();
     this.name_el.href = internalHref('');
     this.mission_el.innerText = currentDesign().tagline ?? missionText();
-    this.actions.append(...currentDesign().actions.map((action) => this.actionEl(action)));
+    const signed_in = loggedInSync();
+    const actions = currentDesign().actions.filter(
+      (action) => !signed_in || (action !== 'login' && action !== 'register')
+    );
+    this.actions.append(...actions.map((action) => this.actionEl(action)));
+    if (signed_in) {
+      this.actions.append(document.createElement('sjf-account-menu'));
+    }
   }
 
   private actionEl(action: HeaderAction): HTMLElement {
@@ -49,7 +58,7 @@ export class SjfHeader extends DwgElement {
     const link = document.createElement('a');
     link.classList.add(action);
     link.href = internalHref(action);
-    link.textContent = action === 'login' ? 'Log In / Register' : 'Donate';
+    link.textContent = { login: 'Log In', register: 'Register', donate: 'Donate' }[action];
     return link;
   }
 }

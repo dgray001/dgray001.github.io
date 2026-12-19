@@ -67,6 +67,7 @@ sjf-navigation-pane {
         background-color: var(--nav-bar-color);
         box-shadow: 0 4px 10px var(--card-box-shadow-color);
         display: none;
+        flex-flow: column nowrap;
         left: 0;
         min-width: 100%;
         position: absolute;
@@ -75,6 +76,7 @@ sjf-navigation-pane {
 
         .button {
           --button-width: auto;
+          display: block;
           flex: none;
           max-width: none;
           padding: 0 1em;
@@ -86,7 +88,7 @@ sjf-navigation-pane {
 
       &:hover > .dropdown-menu,
       &:focus-within > .dropdown-menu {
-        display: block;
+        display: flex;
       }
 
       &.contains-current > .group-label {
@@ -170,7 +172,7 @@ body.mobile {
           .dropdown > .dropdown-menu {
             background: none;
             box-shadow: none;
-            display: block;
+            display: flex;
             position: static;
 
             .button {

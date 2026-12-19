@@ -1,7 +1,7 @@
 export type NavLink = string | { label: string; path: string };
 export type NavGroup = { label: string; links: NavLink[] };
 export type NavItem = string | NavGroup;
-export type HeaderAction = 'search' | 'login' | 'donate';
+export type HeaderAction = 'search' | 'login' | 'register' | 'donate';
 
 export interface Design {
   id: string;
@@ -11,7 +11,18 @@ export interface Design {
   tagline?: string;
 }
 
-const library: NavGroup = { label: 'Library', links: ['articles_opinions', 'priests', 'parishes'] };
+const library: NavGroup = {
+  label: 'Library',
+  links: [
+    'articles_opinions',
+    'priests',
+    'parishes',
+    'faithful',
+    'religious',
+    'position_papers',
+    'videos',
+  ],
+};
 
 const about_links: NavLink[] = [
   { label: 'What Is Canon Law?', path: 'about#a-wicl' },
@@ -32,7 +43,7 @@ const ai_design: Design = {
     'contact',
     'donate',
   ],
-  actions: ['search', 'login'],
+  actions: ['search', 'login', 'register'],
 };
 
 export const designs: Design[] = [ai_design];

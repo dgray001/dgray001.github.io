@@ -1,0 +1,25 @@
+<div id="login-prompt">
+  Please <a id="login-link">log in</a> or <a id="register-link">create an account</a> to contact the
+  Foundation.
+</div>
+
+<label id="policy-gate">
+  <input id="policy-checkbox" type="checkbox" />
+  I have read and understand the <a id="policy-link" href="#contact-policy">Contact Policy</a>. I
+  wish to proceed.
+</label>
+
+<div id="form-wrapper">
+  <dwg-text-area
+    id="message"
+    label="Message"
+    validators='["required"]'
+    min-rows="6"
+  ></dwg-text-area>
+
+  <button id="contact-form-button" class="form-submit-button" type="button" tabindex="1">
+    Send
+  </button>
+</div>
+
+<div id="contact-form-status-message" class="form-status-message"></div>
