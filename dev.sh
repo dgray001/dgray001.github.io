@@ -32,7 +32,7 @@ mariadb --no-defaults --socket="$db_sock" -uroot < tools/dev_schema.sql
 php -r 'require $argv[1]; $u = addslashes($dbUsername); $p = addslashes($dbPassword);
   echo "CREATE USER IF NOT EXISTS \"$u\"@\"localhost\" IDENTIFIED BY \"$p\";";
   echo "GRANT ALL ON stjose14_cuf.* TO \"$u\"@\"localhost\";";' \
-  sites/cuf/config/db_login.php | mariadb --no-defaults --socket="$db_sock" -uroot
+  sites/cuf/config_cuf/db_login.php | mariadb --no-defaults --socket="$db_sock" -uroot
 php -d mysqli.default_socket="$db_sock" tools/dev_seed_sjf.php
 mailhog -smtp-bind-addr 127.0.0.1:1025 -ui-bind-addr 127.0.0.1:8025 -api-bind-addr 127.0.0.1:8025 >"$db_dir/mailhog.log" 2>&1 &
 pids+=("$!")

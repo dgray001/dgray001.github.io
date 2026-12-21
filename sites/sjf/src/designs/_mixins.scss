@@ -10,7 +10,6 @@
 
 @mixin current-underline($color) {
   sjf-navigation-pane #button-wrapper .button.current-el {
-    background: none;
     border-bottom: 3px solid $color;
     box-sizing: border-box;
   }

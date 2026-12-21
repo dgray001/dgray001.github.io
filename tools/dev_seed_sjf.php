@@ -2,7 +2,7 @@
 
 $_SERVER['SCRIPT_FILENAME'] = 'cli';
 require(__DIR__ . '/../sites/sjf/docs/server/includes/migrations.php');
-require(__DIR__ . '/../sites/sjf/config/db_login.php');
+require(__DIR__ . '/../sites/sjf/config_sjf/db_login.php');
 
 $conn = mysqli_connect($serverName, $dbUsername, $dbPassword, $dbName);
 mysqli_query($conn, migrations()['001_initial_tables'][0]);

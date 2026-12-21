@@ -50,6 +50,7 @@ export async function recaptchaCallback(
         success = callback_success;
       }
     } else if (status_message) {
+      status_message.classList.remove('hide');
       status_message.classList.add('error');
       setSafeHtml(status_message, response.error_message ?? '');
     }

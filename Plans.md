@@ -1,4 +1,4 @@
-v1.2s: Add SJF cache buster
+v1.2t: Fix sjf migrations table
 
 CUF Questions:
  - Sidebar lists (news and position papers): show the latest 3 with a "show 3 more" button, instead of one long scrolling list? (Default: yes.)

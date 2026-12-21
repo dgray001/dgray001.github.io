@@ -9,7 +9,7 @@ node_modules/**
 .releases/**
 server/config/**
 tsout/**
-config/**
-!config/permissions.json
+config_cuf/**
+!config_cuf/permissions.json
 MeetingNotes*
 releases/**

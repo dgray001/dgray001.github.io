@@ -87,7 +87,7 @@ sjf-navigation-pane {
       }
 
       &:hover > .dropdown-menu,
-      &:focus-within > .dropdown-menu {
+      &:has(:focus-visible) > .dropdown-menu {
         display: flex;
       }
 

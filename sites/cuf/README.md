@@ -1,25 +1,18 @@
 Dev server:
- - run PHP dev server (php -S localhost:3000 or via vscode PHP server extension) in the docs folder
- - run ngrok via: ngrok http http://localhost:5432
-     => EDIT: Need to have an https url for authorize.net to work but need http when actually going to localhost
- - modify scripts/util.js::base_url to accomodate forwarding url given by ngrok
- - ensure config files (outside doc root) are in dev mode
- - can still use site in localhost => ngrok only for receipt page after donating
- - run WAMP server to simulate db
+ - from the repo root run ./dev.sh, or run `npm run dev:cuf` plus `php -S localhost:3000` in sites/cuf/docs
+ - config files (outside doc root) are in sites/cuf/config_cuf and must be in dev mode
  - on linux I use mailhog to catch mail and mariadb for db
-
-Testing:
- - run dev server and navigate to ./tests
- - event listeners can become corrupt; so may need to refresh page
+ - authorize.net needs an https url for the donate receipt page, so tunnel with ngrok for that page only
 
 Staging:
- - Also need to make sure DEV = false and STAGING = true in /scripts/util.js
- - Also need to update /server/includes/config_path.php
+ - build with STAGING=true
+ - Bluehost (and hostgator) have a bug where you can't have a php file (or folder) named 'contact'
+    => rename contact.php to con_tac.php on that host
+ - the host's server/includes/config_path.php points at that host's config folder
 
 Deploy Instructions:
- - Update /scripts/util.js::DEV and /scripts/util.js::STAGING flags
- - npm run build to update bundles
- - Copy contents of the ./docs folder into the releases/new_release folder
- - Delete the ./data folder, the .nojekyll file, and the config_path file
- - Zip contents of releases/new_release, move to releases folder, then delete contents of releases/new_release
- - Upload to inmotion
+ - bump version in docs/scripts/version.js so browsers drop the cached bundle
+ - run `npm run build:deploy` (prefix with STAGING=true for staging) and enter a zip name
+ - the build removes the data folder, the .nojekyll file and config_path.php from the zip
+ - the zip is written to releases/
+ - upload and extract the zip on the host; the host's own config_path.php is left untouched
