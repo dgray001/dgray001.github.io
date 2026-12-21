@@ -38,7 +38,7 @@ mailhog -smtp-bind-addr 127.0.0.1:1025 -ui-bind-addr 127.0.0.1:8025 -api-bind-ad
 pids+=("$!")
 
 for site in cuf sjf; do
-  php_port=3000
+  php_port=3400
   if [[ $site == sjf ]]; then php_port=3001; fi
   (cd "sites/$site/docs" && exec php -d mysqli.default_socket="$db_sock" \
     -d auto_prepend_file="$repo/tools/dev_recaptcha.php" -S "localhost:$php_port") &

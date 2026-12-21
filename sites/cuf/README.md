@@ -1,8 +1,8 @@
 Dev server:
- - from the repo root run ./dev.sh, or run `npm run dev:cuf` plus `php -S localhost:3000` in sites/cuf/docs
+ - from the repo root run ./dev.sh, or run `npm run dev:cuf` plus `php -S localhost:3400` in sites/cuf/docs
  - config files (outside doc root) are in sites/cuf/config_cuf and must be in dev mode
  - on linux I use mailhog to catch mail and mariadb for db
- - authorize.net needs an https url for the donate receipt page, so tunnel with ngrok for that page only
+ - donations use Stripe Checkout; put the test secret key in config_cuf/stripe_key.php as $stripe_secret_key
 
 Staging:
  - build with STAGING=true

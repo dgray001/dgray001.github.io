@@ -1,4 +1,4 @@
-v1.2t: Fix sjf migrations table
+v1.2u: Update sjf admin dashboard header and footer
 
 CUF Questions:
  - Sidebar lists (news and position papers): show the latest 3 with a "show 3 more" button, instead of one long scrolling list? (Default: yes.)

@@ -1,12 +1,7 @@
 import { ContactFormData } from './contact_form/contact_form';
 
 /** Creates HTML email from contact data */
-export function createContactEmail(data: ContactFormData, contact_page = true) {
-  const page_name = contact_page ? 'Contact Us' : 'Donate';
-  const donate_message = contact_page
-    ? ''
-    : '<div><em>This email is not receipt of an actual donation. This email is sent when the user submits the donate form on CUF.org/donate. They will be redirected to authorize.net to complete their payment; authorize.net will send a receipt email if they complete the actual donation.</em></div>';
-
+export function createContactEmail(data: ContactFormData) {
   let membership_html = '';
   if (data.membership) {
     membership_html += `
@@ -25,10 +20,9 @@ export function createContactEmail(data: ContactFormData, contact_page = true) {
   return `
     <html>
       <head>
-        <title>New submission from CUF.org - ${page_name} Page</title>
+        <title>New submission from CUF.org - Contact Us Page</title>
       </head>
       <body>
-        ${donate_message}
         <table width="99%" border="0" cellpadding="1" cellspacing="0" bgcolor="#EAEAEA"><tr><td>
           <table width="100%" border="0" cellpadding="5" cellspacing="0" bgcolor="#FFFFFF">
           <tr bgcolor="#EAF2FA">

@@ -37,8 +37,11 @@ export class SjfHeader extends DwgElement {
     this.name_el.href = internalHref('');
     this.mission_el.innerText = currentDesign().tagline ?? missionText();
     const signed_in = loggedInSync();
+    const compact = this.hasAttribute('compact');
     const actions = currentDesign().actions.filter(
-      (action) => !signed_in || (action !== 'login' && action !== 'register')
+      (action) =>
+        (!signed_in || (action !== 'login' && action !== 'register')) &&
+        !(compact && action === 'search')
     );
     this.actions.append(...actions.map((action) => this.actionEl(action)));
     if (signed_in) {

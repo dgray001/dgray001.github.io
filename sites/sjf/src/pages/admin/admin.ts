@@ -11,7 +11,9 @@ import '../../components/common/footer/footer';
 
 // initialize
 import { initializePage } from '@core/scripts/page_init';
+import { initializeDesign } from '../../designs/initialize_design';
 initializePage(html);
+initializeDesign();
 
 // permission
 import { hasPermission } from '@core/scripts/session';

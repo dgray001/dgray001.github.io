@@ -26,7 +26,7 @@ function migrations(): array {
         request_count INT NOT NULL,
         window_start BIGINT NOT NULL
       )',
-      'CREATE TABLE IF NOT EXISTS migrations (
+      'CREATE TABLE IF NOT EXISTS cuf_migrations (
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(64) NOT NULL UNIQUE,
         applied_at BIGINT NOT NULL

@@ -87,6 +87,17 @@ sjf-header {
     background-color: var(--separator-color);
     height: 4px;
   }
+
+  &[compact] {
+    > #nav-bar,
+    > #search-row {
+      display: none;
+    }
+
+    > #banner {
+      border-bottom: 1px solid var(--separator-color);
+    }
+  }
 }
 
 body.mobile sjf-header {
